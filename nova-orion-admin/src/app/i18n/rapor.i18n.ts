@@ -117,5 +117,24 @@ export const RAPOR_TRANSLATIONS: TranslationEntries = {
   'Kullanıcı Adı': { tr: 'Kullanıcı Adı', en: 'User Name', de: 'Benutzername', fr: "Nom d'utilisateur" },
   'Ülke Kodu': { tr: 'Ülke Kodu', en: 'Country Code', de: 'Ländercode', fr: 'Code pays' },
   'Projeyi Oluşturan': { tr: 'Projeyi Oluşturan', en: 'Project Creator', de: 'Projektersteller', fr: 'Créateur du projet' },
-  'Ürün Adı': { tr: 'Ürün Adı', en: 'Product Name', de: 'Produktname', fr: 'Nom du produit' }
+  'Ürün Adı': { tr: 'Ürün Adı', en: 'Product Name', de: 'Produktname', fr: 'Nom du produit' },
+  // Detay: proje satırı ve açılan proje detayı
+  'Yönetici Özeti sayılarının proje bazında dökümü': { tr: 'Yönetici Özeti sayılarının proje bazında dökümü', en: 'Project level breakdown of the Executive Summary figures' },
+  'Projede kullanılan ürünleri ve çizim bilgilerini görmek için satıra tıklayın.': { tr: 'Projede kullanılan ürünleri ve çizim bilgilerini görmek için satıra tıklayın.', en: 'Click a row to see the products used in the project and its drawing details.' },
+  'PROJEYİ ÇİZEN': { tr: 'PROJEYİ ÇİZEN', en: 'DRAWN BY' },
+  'ÇİZİM TARİHİ': { tr: 'ÇİZİM TARİHİ', en: 'DRAWING DATE' },
+  'KUMANDA': { tr: 'KUMANDA', en: 'CONTROLLER' },
+  'AKSESUAR': { tr: 'AKSESUAR', en: 'ACCESSORY' },
+  'Firma': { tr: 'Firma', en: 'Company' },
+  'Projeyi çizen': { tr: 'Projeyi çizen', en: 'Drawn by' },
+  'Çizen kullanıcı': { tr: 'Çizen kullanıcı', en: 'Drawing user' },
+  'Proje sahibi': { tr: 'Proje sahibi', en: 'Project owner' },
+  'Yer ve zaman': { tr: 'Yer ve zaman', en: 'Place and time' },
+  'Çizim tarihi ve saati': { tr: 'Çizim tarihi ve saati', en: 'Drawing date and time' },
+  'Son güncelleme': { tr: 'Son güncelleme', en: 'Last update' },
+  'Aksesuarlar': { tr: 'Aksesuarlar', en: 'Accessories' },
+  'adet': { tr: 'adet', en: 'pcs' },
+  'Bu projede kullanılmamış.': { tr: 'Bu projede kullanılmamış.', en: 'Not used in this project.' },
+  'Dahili kullanıcı': { tr: 'Dahili kullanıcı', en: 'Internal user' },
+  'Harici kullanıcı': { tr: 'Harici kullanıcı', en: 'External user' }
 };

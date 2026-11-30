@@ -4,7 +4,7 @@
       <div class="card-header-titles">
         <a routerLink="/raporlar/yonetici-ozeti" class="back-link">← {{ tsService.translate('Yönetici Özeti') }}</a>
         <h2 class="card-title">{{ tsService.translate('Detay') }}</h2>
-        <p class="card-subtitle">{{ tsService.translate('Yönetici Özeti sayılarının proje ve ürün bazında dökümü') }}</p>
+        <p class="card-subtitle">{{ tsService.translate('Yönetici Özeti sayılarının proje bazında dökümü') }}</p>
       </div>
       <button class="secondary-btn" (click)="exportCsv()">
         <svg class="btn-icon" viewBox="0 0 192 192" fill="currentColor"><use href="icons/bosch-icons.svg#download"></use></svg>
@@ -59,64 +59,130 @@
           <span>{{ tsService.translate('Proje') }}: <strong>{{ totals.projects }}</strong></span>
         </div>
         <div class="stats-counter-tag">
-          <span>{{ tsService.translate('Satır') }}: <strong>{{ totals.lines }}</strong></span>
-        </div>
-        <div class="stats-counter-tag">
           <span>{{ tsService.translate('Toplam Adet') }}: <strong>{{ totals.quantity }}</strong></span>
         </div>
       </div>
     </div>
 
+    <p class="detail-hint">{{ tsService.translate('Projede kullanılan ürünleri ve çizim bilgilerini görmek için satıra tıklayın.') }}</p>
+
     <div class="table-responsive detail-table-wrap">
       <table class="custom-table detail-table">
         <thead>
           <tr>
+            <th class="col-toggle"></th>
             <th>#</th>
             <th>{{ tsService.translate('PROJE NUMARASI') }}</th>
-            <th>{{ tsService.translate('KULLANICI KODU') }}</th>
-            <th>{{ tsService.translate('OLUŞTURMA TARİHİ') }}</th>
-            <th>{{ tsService.translate('KULLANICI ADI') }}</th>
-            <th>{{ tsService.translate('MARKA') }}</th>
-            <th>{{ tsService.translate('BÖLGE') }}</th>
-            <th>{{ tsService.translate('ÜLKE KODU') }}</th>
-            <th>{{ tsService.translate('SATIŞ KANALI') }}</th>
-            <th>{{ tsService.translate('PROJE KODU') }}</th>
             <th>{{ tsService.translate('PROJE ADI') }}</th>
-            <th>{{ tsService.translate('PROJEYİ OLUŞTURAN') }}</th>
+            <th>{{ tsService.translate('PROJEYİ ÇİZEN') }}</th>
+            <th>{{ tsService.translate('ÜLKE') }}</th>
+            <th>{{ tsService.translate('MARKA') }}</th>
             <th>{{ tsService.translate('PROJE TİPİ') }}</th>
             <th>{{ tsService.translate('SİSTEM') }}</th>
-            <th>{{ tsService.translate('ÜRÜN GRUBU') }}</th>
-            <th>{{ tsService.translate('ÜRÜN TİPİ') }}</th>
-            <th>{{ tsService.translate('ÜRÜN AİLESİ') }}</th>
-            <th>{{ tsService.translate('ÜRÜN ADI') }}</th>
-            <th class="text-right">{{ tsService.translate('ADET') }}</th>
+            <th>{{ tsService.translate('DURUM') }}</th>
+            <th>{{ tsService.translate('ÇİZİM TARİHİ') }}</th>
+            <th class="text-right">{{ tsService.translate('İÇ ÜNİTE') }}</th>
+            <th class="text-right">{{ tsService.translate('DIŞ ÜNİTE') }}</th>
+            <th class="text-right">{{ tsService.translate('KUMANDA') }}</th>
+            <th class="text-right">{{ tsService.translate('AKSESUAR') }}</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of pagedRows; let i = index; trackBy: trackRow">
-            <td><span class="index-text">{{ pageStart + i + 1 }}</span></td>
-            <td class="mono-cell">{{ row.project.projectNumber }}</td>
-            <td class="mono-cell">{{ row.project.userCode }}</td>
-            <td class="date-cell">{{ formatDate(row.project.createdAt) }}</td>
-            <td>{{ row.project.userName }}</td>
-            <td>{{ reportService.brandName(row.project) }}</td>
-            <td>{{ reportService.labelOf('region', row.project.region) }}</td>
-            <td>{{ row.project.countryCode }}</td>
-            <td>{{ row.project.salesChannel || '-' }}</td>
-            <td class="mono-cell">{{ row.project.projectCode }}</td>
-            <td><span class="val-text">{{ row.project.name }}</span></td>
-            <td>{{ row.project.createdBy }}</td>
-            <td>{{ reportService.labelOf('buildingType', '' + row.project.projectTypeId) }}</td>
-            <td>{{ reportService.labelOf('system', '' + row.project.systemId) }}</td>
-            <td>{{ reportService.groupName(row.line.productGroupId) }}</td>
-            <td>{{ productTypeName(row.line) }}</td>
-            <td>{{ row.line.productFamily }}</td>
-            <td>{{ row.line.productName }}</td>
-            <td class="text-right qty-cell">{{ row.line.quantity }}</td>
-          </tr>
+          <ng-container *ngFor="let p of pagedRows; let i = index; trackBy: trackProject">
+            <tr class="project-row" [class.open]="expandedId === p.id" (click)="toggle(p)">
+              <td class="col-toggle">
+                <svg class="row-chevron" viewBox="0 0 192 192" fill="currentColor"><use href="icons/bosch-icons.svg#down-small"></use></svg>
+              </td>
+              <td><span class="index-text">{{ pageStart + i + 1 }}</span></td>
+              <td class="mono-cell">{{ p.projectNumber }}</td>
+              <td><span class="val-text">{{ p.name }}</span></td>
+              <td>{{ p.createdBy }}</td>
+              <td>{{ reportService.labelOf('country', p.country) }}</td>
+              <td>{{ reportService.brandName(p) }}</td>
+              <td>{{ reportService.labelOf('buildingType', '' + p.projectTypeId) }}</td>
+              <td>{{ reportService.labelOf('system', '' + p.systemId) }}</td>
+              <td><span class="status-pill" [ngClass]="'st-' + p.status">{{ statusLabel(p.status) }}</span></td>
+              <td class="date-cell">{{ formatDateTime(p.createdAt, p.createdTime) }}</td>
+              <td *ngFor="let sec of sections" class="text-right qty-cell">{{ sectionUnits(p, sec) }}</td>
+            </tr>
+
+            <tr *ngIf="expandedId === p.id" class="project-detail-row">
+              <td colspan="15">
+                <div class="project-detail">
+                  <!-- Proje, çizen ve tarih bilgileri -->
+                  <div class="info-grid">
+                    <section class="info-card">
+                      <h4>{{ tsService.translate('Proje') }}</h4>
+                      <dl>
+                        <dt>{{ tsService.translate('Proje Numarası') }}</dt><dd>{{ p.projectNumber }}</dd>
+                        <dt>{{ tsService.translate('Proje Kodu') }}</dt><dd>{{ p.projectCode }}</dd>
+                        <dt>{{ tsService.translate('Proje Adı') }}</dt><dd>{{ p.name }}</dd>
+                        <dt>{{ tsService.translate('Firma') }}</dt><dd>{{ p.company }}</dd>
+                        <dt>{{ tsService.translate('Proje Tipi') }}</dt><dd>{{ reportService.labelOf('buildingType', '' + p.projectTypeId) }}</dd>
+                        <dt>{{ tsService.translate('Sistem') }}</dt><dd>{{ reportService.labelOf('system', '' + p.systemId) }} · {{ subSystemLabel(p) }}</dd>
+                        <dt>{{ tsService.translate('Tasarım modu') }}</dt><dd>{{ designModeLabel(p) }}</dd>
+                        <dt>{{ tsService.translate('Durum') }}</dt><dd>{{ statusLabel(p.status) }}</dd>
+                      </dl>
+                    </section>
+                    <section class="info-card">
+                      <h4>{{ tsService.translate('Projeyi çizen') }}</h4>
+                      <dl>
+                        <dt>{{ tsService.translate('Çizen kullanıcı') }}</dt><dd>{{ p.createdBy }}</dd>
+                        <dt>{{ tsService.translate('Proje sahibi') }}</dt><dd>{{ p.userName }} ({{ userTypeLabel(p) }})</dd>
+                        <dt>{{ tsService.translate('Kullanıcı Kodu') }}</dt><dd>{{ p.userCode }}</dd>
+                        <dt>{{ tsService.translate('Marka') }}</dt><dd>{{ reportService.brandName(p) }}</dd>
+                        <dt>{{ tsService.translate('Satış Kanalı') }}</dt><dd>{{ p.salesChannel || '-' }}</dd>
+                      </dl>
+                    </section>
+                    <section class="info-card">
+                      <h4>{{ tsService.translate('Yer ve zaman') }}</h4>
+                      <dl>
+                        <dt>{{ tsService.translate('Ülke') }}</dt><dd>{{ reportService.labelOf('country', p.country) }} ({{ p.countryCode }})</dd>
+                        <dt>{{ tsService.translate('Şehir') }}</dt><dd>{{ p.city }}</dd>
+                        <dt>{{ tsService.translate('Bölge') }}</dt><dd>{{ reportService.labelOf('region', p.region) }}</dd>
+                        <dt>{{ tsService.translate('Çizim tarihi ve saati') }}</dt><dd>{{ formatDateTime(p.createdAt, p.createdTime) }}</dd>
+                        <dt>{{ tsService.translate('Son güncelleme') }}</dt><dd>{{ formatDateTime(p.updatedAt, p.updatedTime) }}</dd>
+                      </dl>
+                    </section>
+                  </div>
+
+                  <!-- Kullanılan ürünler -->
+                  <div class="products-grid">
+                    <section *ngFor="let sec of sections" class="product-card">
+                      <div class="product-card-head">
+                        <h4>{{ tsService.translate(sectionLabels[sec]) }}</h4>
+                        <span class="product-total">{{ sectionUnits(p, sec) }} {{ tsService.translate('adet') }}</span>
+                      </div>
+                      <table *ngIf="sectionLines(p, sec).length; else noProduct" class="product-table">
+                        <thead>
+                          <tr>
+                            <th>{{ tsService.translate('Ürün Adı') }}</th>
+                            <th>{{ tsService.translate('Ürün Ailesi') }}</th>
+                            <th>{{ tsService.translate('Ürün Tipi') }}</th>
+                            <th class="text-right">{{ tsService.translate('Adet') }}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let l of sectionLines(p, sec); trackBy: trackLine">
+                            <td class="product-name">{{ l.productName }}</td>
+                            <td>{{ l.productFamily }}</td>
+                            <td>{{ sec === 'accessory' || sec === 'controller' ? reportService.groupName(l.productGroupId) : productTypeName(l) }}</td>
+                            <td class="text-right qty-cell">{{ l.quantity }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <ng-template #noProduct>
+                        <p class="product-empty">{{ tsService.translate('Bu projede kullanılmamış.') }}</p>
+                      </ng-template>
+                    </section>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
 
           <tr *ngIf="rows.length === 0">
-            <td colspan="19" class="empty-table-cell">
+            <td colspan="15" class="empty-table-cell">
               <div class="empty-state-box">
                 <p class="empty-state-title">{{ tsService.translate('Seçili filtrelere uygun proje bulunamadı.') }}</p>
                 <button class="filter-reset-btn" (click)="clearFilters()">{{ tsService.translate('Filtreyi Temizle') }}</button>
@@ -128,9 +194,9 @@
     </div>
 
     <div class="report-pagination" *ngIf="pageCount > 1">
-      <button class="page-btn" [disabled]="page <= 1" (click)="page = page - 1">‹</button>
+      <button class="page-btn" [disabled]="page <= 1" (click)="setPage(page - 1)">‹</button>
       <span class="page-info">{{ page }} / {{ pageCount }}</span>
-      <button class="page-btn" [disabled]="page >= pageCount" (click)="page = page + 1">›</button>
+      <button class="page-btn" [disabled]="page >= pageCount" (click)="setPage(page + 1)">›</button>
     </div>
   </div>
 </main>

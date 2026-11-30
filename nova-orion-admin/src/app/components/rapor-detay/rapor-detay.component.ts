@@ -10,18 +10,18 @@ import {
   ReportFilters,
   ReportPeriodMode,
   ProjectStatus,
+  LineSection,
   DETAIL_DIMENSIONS,
+  LINE_SECTIONS,
+  LINE_SECTION_LABELS,
   PROJECT_STATUSES,
-  STATUS_LABELS
+  STATUS_LABELS,
+  SUB_SYSTEM_LABELS,
+  DESIGN_MODE_LABELS
 } from '../../services/report.service';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
 
-// Detay tablosunun bir satırı: proje bilgisi + tek ürün satırı
-export interface DetailRow {
-  project: ReportProject;
-  line: ReportLine;
-}
 
 type DetailFlag = 'noController' | 'r32Failed';
 
@@ -32,7 +32,8 @@ const FLAG_LABELS: Record<DetailFlag, string> = {
 
 const PAGE_SIZE = 25;
 
-// Raporlar > Detay: Yönetici Özeti'ndeki sayıların proje ve ürün satırı bazında dökümü.
+// Raporlar > Detay: Yönetici Özeti'ndeki sayıların proje bazında dökümü. Her proje tek satırdır;
+// satıra tıklanınca projede kullanılan iç/dış ünite, kumanda ve aksesuarlar ile çizim bilgileri açılır.
 // Filtreler URL'de tutulur; Yönetici Özeti'ndeki bağlantılar buraya filtreli gelir
 @Component({
   selector: 'app-rapor-detay',
@@ -50,6 +51,8 @@ export class RaporDetayComponent implements OnInit {
 
   readonly dimensions = DETAIL_DIMENSIONS;
   readonly statuses = PROJECT_STATUSES;
+  readonly sections = LINE_SECTIONS;
+  readonly sectionLabels = LINE_SECTION_LABELS;
 
   filters: ReportFilters = {};
   status: ProjectStatus | 'ALL' = 'ALL';
@@ -57,9 +60,10 @@ export class RaporDetayComponent implements OnInit {
   period: string | null = null;
   searchQuery = '';
   page = 1;
+  expandedId: number | null = null;
 
   ngOnInit() {
-    this.pageTitleService.setPage('Detay', 'Yönetici Özeti sayılarının proje ve ürün bazında dökümü');
+    this.pageTitleService.setPage('Detay', 'Yönetici Özeti sayılarının proje bazında dökümü');
     this.route.queryParamMap.subscribe(params => {
       const filters: ReportFilters = {};
       this.dimensions.forEach(dim => {
@@ -73,6 +77,7 @@ export class RaporDetayComponent implements OnInit {
       this.flag = flag && flag in FLAG_LABELS ? flag : null;
       this.period = params.get('period');
       this.page = 1;
+      this.expandedId = null;
     });
   }
 
@@ -138,32 +143,23 @@ export class RaporDetayComponent implements OnInit {
     });
   }
 
-  // Ürün kategorisi filtresi satır düzeyinde uygulanır; diğer filtreler proje düzeyinde
-  get rows(): DetailRow[] {
+  // Her proje tek satırdır; arama projedeki ürün adlarını da kapsar
+  get rows(): ReportProject[] {
     const q = this.searchQuery.trim().toLowerCase();
-    const category = this.filters.productCategory;
-    const rows: DetailRow[] = [];
-    this.projects.forEach(project => project.lines
-      .filter(line => !category || String(line.productGroupId) === category)
-      .forEach(line => rows.push({ project, line })));
-    if (!q) return rows;
-    return rows.filter(row => this.searchText(row).includes(q));
+    const projects = this.projects;
+    return q ? projects.filter(p => this.searchText(p).includes(q)) : projects;
   }
 
-  private searchText(row: DetailRow): string {
-    const p = row.project;
+  private searchText(p: ReportProject): string {
     const label = this.reportService.labelOf.bind(this.reportService);
     return [
-      p.projectNumber, p.userCode, p.userName, p.projectCode, p.name, p.company, p.createdBy,
+      p.projectNumber, p.userCode, p.userName, p.projectCode, p.name, p.company, p.createdBy, p.city,
       p.countryCode, p.salesChannel, this.reportService.brandName(p),
       label('buildingType', String(p.projectTypeId)),
       label('system', String(p.systemId)),
       label('country', p.country),
       label('region', p.region),
-      this.reportService.groupName(row.line.productGroupId),
-      this.productTypeName(row.line),
-      row.line.productFamily,
-      row.line.productName
+      ...p.lines.map(l => l.productName)
     ].join(' ').toLowerCase();
   }
 
@@ -171,14 +167,44 @@ export class RaporDetayComponent implements OnInit {
     return line.productTypeId ? this.reportService.productTypeName(line.productTypeId) : '-';
   }
 
-  // Özet: proje sayısı Yönetici Özeti'ndeki sayılarla birebir eşleşir
-  get totals(): { projects: number; lines: number; quantity: number } {
+  // Ürün kategorisi filtresi seçiliyse adet yalnız o kategorinin satırlarından sayılır (Yönetici Özeti ile aynı)
+  private projectQuantity(p: ReportProject): number {
+    const category = this.filters.productCategory;
+    return p.lines.filter(l => !category || String(l.productGroupId) === category).reduce((sum, l) => sum + l.quantity, 0);
+  }
+
+  get totals(): { projects: number; quantity: number } {
     const rows = this.rows;
-    return {
-      projects: new Set(rows.map(r => r.project.id)).size,
-      lines: rows.length,
-      quantity: rows.reduce((sum, r) => sum + r.line.quantity, 0)
-    };
+    return { projects: rows.length, quantity: rows.reduce((sum, p) => sum + this.projectQuantity(p), 0) };
+  }
+
+  sectionUnits(p: ReportProject, section: LineSection): number {
+    return this.reportService.sectionUnits(p, section);
+  }
+
+  sectionLines(p: ReportProject, section: LineSection): ReportLine[] {
+    return p.lines.filter(l => this.reportService.lineSection(l) === section);
+  }
+
+  toggle(p: ReportProject) {
+    this.expandedId = this.expandedId === p.id ? null : p.id;
+  }
+
+  setPage(page: number) {
+    this.page = page;
+    this.expandedId = null;
+  }
+
+  subSystemLabel(p: ReportProject): string {
+    return this.tsService.translate(SUB_SYSTEM_LABELS[p.subSystem]);
+  }
+
+  designModeLabel(p: ReportProject): string {
+    return this.tsService.translate(DESIGN_MODE_LABELS[p.designMode]);
+  }
+
+  userTypeLabel(p: ReportProject): string {
+    return this.tsService.translate(p.userType === 'internal' ? 'Dahili kullanıcı' : 'Harici kullanıcı');
   }
 
   get pageCount(): number {
@@ -189,7 +215,7 @@ export class RaporDetayComponent implements OnInit {
     return (Math.min(this.page, this.pageCount) - 1) * PAGE_SIZE;
   }
 
-  get pagedRows(): DetailRow[] {
+  get pagedRows(): ReportProject[] {
     return this.rows.slice(this.pageStart, this.pageStart + PAGE_SIZE);
   }
 
@@ -198,12 +224,16 @@ export class RaporDetayComponent implements OnInit {
     return new Date(iso + 'T00:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'numeric', year: 'numeric' });
   }
 
+  formatDateTime(iso: string, time: string): string {
+    return `${this.formatDate(iso)} ${time}`;
+  }
+
   exportCsv() {
-    const projects = [...new Map(this.rows.map(r => [r.project.id, r.project])).values()];
-    this.reportService.downloadCsv('detay.csv', this.reportService.detailRows(projects, this.filters.productCategory));
+    this.reportService.downloadCsv('detay.csv', this.reportService.detailRows(this.rows, this.filters.productCategory));
   }
 
   // Getter'lar her kontrol turunda yeni nesne ürettiği için listeler anahtarla izlenir
   trackKey = (_: number, item: { key: string }) => item.key;
-  trackRow = (i: number, row: DetailRow) => `${row.project.id}|${row.line.productName}|${i}`;
+  trackProject = (_: number, p: ReportProject) => p.id;
+  trackLine = (i: number, l: ReportLine) => `${l.productName}|${i}`;
 }

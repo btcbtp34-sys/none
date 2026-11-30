@@ -154,8 +154,10 @@ export class SidebarComponent implements OnInit {
   // Markalar ve Ayarlar menüsü yalnızca Software Admin'e görünür
   isCategoryVisible(cat: CategoryId): boolean {
     if (cat === 'settings') return this.authService.isSoftwareAdmin();
-    // Doğrulama Motoru Country Admin'de görünmez
-    if (cat === 'validation') return !this.authService.isCountryAdmin();
+    // Doğrulama Motoru Country Admin ve Business Admin'de görünmez
+    if (cat === 'validation') return !this.authService.isCountryAdmin() && !this.authService.isBusinessAdmin();
+    // Kullanıcı & Yetkiler Business Admin'de görünmez
+    if (cat === 'users') return !this.authService.isBusinessAdmin();
     return true;
   }
 

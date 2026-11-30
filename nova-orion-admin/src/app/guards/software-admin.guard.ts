@@ -14,3 +14,8 @@ export const SOFTWARE_ADMIN_PATHS = ['/markalar', '/parametreler', '/sistem-yede
 export const notCountryAdminGuard: CanActivateFn = () => {
   return !inject(AuthService).isCountryAdmin() || inject(Router).createUrlTree(['/']);
 };
+
+// Doğrulama Motoru ve Kullanıcı & Yetkiler sayfaları Business Admin'e kapalıdır
+export const notBusinessAdminGuard: CanActivateFn = () => {
+  return !inject(AuthService).isBusinessAdmin() || inject(Router).createUrlTree(['/']);
+};

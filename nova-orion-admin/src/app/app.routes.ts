@@ -23,7 +23,7 @@ import { BizeUlasinComponent } from './components/bize-ulasin/bize-ulasin.compon
 import { ModullerComponent } from './components/moduller/moduller.component';
 import { KatalogComponent } from './components/katalog/katalog.component';
 import { MarkalarComponent } from './components/markalar/markalar.component';
-import { notCountryAdminGuard, softwareAdminGuard } from './guards/software-admin.guard';
+import { notBusinessAdminGuard, notCountryAdminGuard, softwareAdminGuard } from './guards/software-admin.guard';
 import { YoneticiOzetiComponent } from './components/yonetici-ozeti/yonetici-ozeti.component';
 import { RaporDetayComponent } from './components/rapor-detay/rapor-detay.component';
 import { UrunListesiComponent } from './components/urun-listesi/urun-listesi.component';
@@ -79,8 +79,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'ana-sayfa', pathMatch: 'full' },
       { path: 'ana-sayfa', component: AnaSayfaComponent },
-      { path: 'dogrulama-motoru', component: KuralListesiComponent, canActivate: [notCountryAdminGuard] },
-      { path: 'dogrulama-motoru/:id', component: KuralEditorComponent, canActivate: [notCountryAdminGuard] },
+      { path: 'dogrulama-motoru', component: KuralListesiComponent, canActivate: [notCountryAdminGuard, notBusinessAdminGuard] },
+      { path: 'dogrulama-motoru/:id', component: KuralEditorComponent, canActivate: [notCountryAdminGuard, notBusinessAdminGuard] },
       { path: 'dil-yonetimi', component: DilYonetimiComponent },
       { path: 'dil-bakimi', component: DilBakimiComponent },
       { path: 'indirilenler', component: IndirilenlerComponent },
@@ -112,9 +112,9 @@ export const routes: Routes = [
       { path: 'sikca-sorulan-sorular', component: SikcaSorulanSorularComponent },
       { path: 'egitim', component: EgitimComponent },
       { path: 'bize-ulasin', component: BizeUlasinComponent },
-      { path: 'organizasyonel-roller', component: OrganizasyonelRollerComponent },
+      { path: 'organizasyonel-roller', component: OrganizasyonelRollerComponent, canActivate: [notBusinessAdminGuard] },
       { path: 'roller', redirectTo: 'organizasyonel-roller', pathMatch: 'full' },
-      { path: 'kullanici-yonetimi', component: KullaniciYonetimiComponent },
+      { path: 'kullanici-yonetimi', component: KullaniciYonetimiComponent, canActivate: [notBusinessAdminGuard] },
       { path: 'kullanicilar', redirectTo: 'kullanici-yonetimi', pathMatch: 'full' },
       { path: 'parametreler', component: ParametrelerComponent, canActivate: [softwareAdminGuard] },
       { path: 'sistem-yedekleme', component: SistemYedeklemeComponent, canActivate: [softwareAdminGuard] },

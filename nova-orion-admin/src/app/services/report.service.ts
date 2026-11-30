@@ -45,6 +45,18 @@ export const GROUP_IDU = 4;
 export const GROUP_SBOX = 5;
 export const GROUP_ACCESSORY = 6;
 
+// Detayda ürün satırlarının gruplandığı bölümler
+export type LineSection = 'idu' | 'odu' | 'controller' | 'accessory';
+export const LINE_SECTIONS: LineSection[] = ['idu', 'odu', 'controller', 'accessory'];
+export const LINE_SECTION_LABELS: Record<LineSection, string> = {
+  idu: 'İç Üniteler',
+  odu: 'Dış Üniteler',
+  controller: 'Kumandalar',
+  accessory: 'Aksesuarlar'
+};
+// Kumanda aileleri (bireysel kumanda ve merkezi kumanda)
+const CONTROLLER_FAMILIES = ['AF-RC', 'AF-CC'];
+
 // Projedeki tek ürün satırı
 export interface ReportLine {
   productGroupId: number;
@@ -73,6 +85,7 @@ export interface ReportProject {
   r32RoomsNeedingVentilation: number | null;
   country: string;
   countryCode: string;
+  city: string;
   region: string;
   salesChannel: string;
   userCode: string;
@@ -80,7 +93,9 @@ export interface ReportProject {
   userType: UserType;
   createdBy: string;
   createdAt: string; // ISO tarih
+  createdTime: string; // SS:dd
   updatedAt: string; // ISO tarih
+  updatedTime: string; // SS:dd
 }
 
 interface CountrySeed {
@@ -162,6 +177,12 @@ function weightedPick(weights: number[], rnd: () => number): number {
 
 function pick<T>(list: T[], rnd: () => number): T {
   return list[Math.floor(rnd() * list.length)];
+}
+
+// Mesai saatleri içinde (08:00–17:59) projeye sabit bir saat; rastgele üreteci kullanmaz, diğer veriler değişmez
+function workTime(seed: number): string {
+  const minutes = 8 * 60 + (seed % 600);
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 }
 
 function isoDate(ms: number): string {
@@ -252,6 +273,9 @@ function buildProjects(): ReportProject[] {
     const createdBy = rnd() < 0.85 ? user.name : pick(country.users, rnd).name;
     const dealer = 1 + Math.floor(rnd() * 12);
     const r32Roll = rnd();
+    const createdTime = workTime(i * 7919);
+    const laterTime = workTime(i * 104729);
+    const updatedTime = updatedAt === createdAt && laterTime < createdTime ? createdTime : laterTime;
 
     list.push({
       id: i,
@@ -270,6 +294,7 @@ function buildProjects(): ReportProject[] {
       r32RoomsNeedingVentilation: r32Roll < 0.06 ? null : r32Roll < 0.3 ? 1 + Math.floor(rnd() * 3) : 0,
       country: country.name,
       countryCode: country.code,
+      city,
       region: country.region,
       salesChannel: country.salesChannel,
       userCode: userCodeOf(country.code, user.name),
@@ -277,7 +302,9 @@ function buildProjects(): ReportProject[] {
       userType: user.type,
       createdBy,
       createdAt,
-      updatedAt
+      createdTime,
+      updatedAt,
+      updatedTime
     });
   }
   return list.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.id - a.id);
@@ -441,6 +468,17 @@ export class ReportService {
   // 48.200 → 48,2k
   formatCompact(value: number): string {
     return value >= 10000 ? this.formatNumber(value / 1000, 1) + 'k' : this.formatNumber(value);
+  }
+
+  lineSection(line: ReportLine): LineSection {
+    if (line.productGroupId === GROUP_IDU) return 'idu';
+    if (line.productGroupId === GROUP_ODU) return 'odu';
+    if (CONTROLLER_FAMILIES.includes(line.productFamily)) return 'controller';
+    return 'accessory';
+  }
+
+  sectionUnits(p: ReportProject, section: LineSection): number {
+    return p.lines.filter(l => this.lineSection(l) === section).reduce((sum, l) => sum + l.quantity, 0);
   }
 
   unitsOf(p: ReportProject, group: number): number {
