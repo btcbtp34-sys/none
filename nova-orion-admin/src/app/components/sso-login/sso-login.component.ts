@@ -101,6 +101,14 @@ export class SsoLoginComponent {
       return;
     }
 
+    // Proje seçimi yalnızca Software Admin'e açıktır; diğer kullanıcılar atanmış projeyle doğrudan girer
+    const profile = this.authService.profileForEmail(this.email);
+    if (profile?.role !== 'SOFTWARE_ADMIN') {
+      this.selectedProject = this.authService.assignedProjectOf(profile ?? { id: this.email.trim().toLowerCase(), role: 'COUNTRY_ADMIN' }) ?? 'nova';
+      this.completeLogin();
+      return;
+    }
+
     this.isProcessing = true;
     setTimeout(() => {
       this.isProcessing = false;

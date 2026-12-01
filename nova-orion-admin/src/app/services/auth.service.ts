@@ -14,6 +14,8 @@ export interface UserProfile {
   assignedLang?: string;
   // Business Admin yalnızca bu markaların verisini görür; boşsa marka kısıtı yok
   brandIds?: number[];
+  // Software Admin dışındaki kullanıcılar proje seçmez; bu projeyle giriş yapar
+  assignedProject?: 'nova' | 'orion';
   token?: string;
   avatarInitials: string;
 }
@@ -50,6 +52,7 @@ export const SAMPLE_ACCOUNTS: SampleAccount[] = [
       roleTitle: 'Business Admin (Nova)',
       assignedRegion: 'Avrupa',
       brandIds: [1],
+      assignedProject: 'nova',
       avatarInitials: 'SA',
       token: 'sso-jwt-sample-business-2026'
     }
@@ -66,6 +69,7 @@ export const SAMPLE_ACCOUNTS: SampleAccount[] = [
       assignedRegion: 'Avrupa',
       assignedCountry: 'Türkiye',
       assignedLang: 'Türkçe',
+      assignedProject: 'orion',
       avatarInitials: 'MY',
       token: 'sso-jwt-sample-country-2026'
     }
@@ -267,6 +271,22 @@ export class AuthService {
   canSeeBrand(brandId: number | null | undefined): boolean {
     const scope = this.brandScope();
     return !scope || (brandId != null && scope.includes(brandId));
+  }
+
+  // E-postaya karşılık gelen tanımlı kullanıcı (örnek hesap veya demo kullanıcı)
+  profileForEmail(email: string): UserProfile | undefined {
+    const trimmed = email.trim().toLowerCase();
+    return this.sampleAccount(trimmed)?.profile ?? this.demoUsers.find(u => u.email.toLowerCase() === trimmed);
+  }
+
+  // Yalnızca Software Admin proje seçer (null). Diğerleri: tanımlı proje → markası → kimliğe göre sabit rastgele proje
+  assignedProjectOf(user: Pick<UserProfile, 'id' | 'role' | 'brandIds' | 'assignedProject'>): 'nova' | 'orion' | null {
+    if (user.role === 'SOFTWARE_ADMIN') return null;
+    if (user.assignedProject) return user.assignedProject;
+    if (user.brandIds?.length === 1) return user.brandIds[0] === 2 ? 'orion' : 'nova';
+    let hash = 0;
+    for (const ch of user.id) hash = (hash * 31 + ch.charCodeAt(0)) % 1000;
+    return hash % 2 === 0 ? 'nova' : 'orion';
   }
 
   sampleAccount(email: string): SampleAccount | undefined {
