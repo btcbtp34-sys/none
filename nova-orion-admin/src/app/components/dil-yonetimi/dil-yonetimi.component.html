@@ -28,7 +28,7 @@
           <tr *ngFor="let item of langService.languages()">
             <td>
               <div class="lang-cell">
-                <img [src]="'flags/' + (item.badgeCode === 'EN' ? 'gb' : item.badgeCode.toLowerCase()) + '.svg'" [alt]="item.name" class="lang-table-flag" onerror="this.style.display='none'" />
+                <img [src]="languageFlagUrl(item.code)" [alt]="item.name" class="lang-table-flag" (error)="onFlagError($event)" />
                 <span class="lang-avatar-badge">{{ item.code.toUpperCase() }}</span>
                 <span class="lang-name-text">{{ item.name }}</span>
                 <span *ngIf="item.isDefault" class="default-pill">{{ tsService.translate('Varsayılan') }}</span>

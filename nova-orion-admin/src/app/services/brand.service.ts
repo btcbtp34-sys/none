@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { AuthService } from './auth.service';
 
 export type BrandStatus = 'Aktif' | 'Pasif';
 
@@ -24,7 +25,24 @@ const INITIAL_BRANDS: BrandItem[] = [
 export class BrandService {
   private brandList = signal<BrandItem[]>(this.loadInitialData());
 
+  private authService = inject(AuthService);
+
   brands = this.brandList.asReadonly();
+
+  // Kullanıcının görebileceği markalar (Business Admin yalnızca kendi markası)
+  visibleBrands = computed(() => {
+    const scope = this.authService.brandScope();
+    return this.brandList().filter(b => !scope || scope.includes(b.id));
+  });
+
+  // Marka kısıtlı kullanıcıda "Tüm Markalar" yerine kendi markasının adı gösterilir
+  scopeLabel = computed(() => this.visibleBrands().map(b => b.name).join(', '));
+
+  // Yeni kayıtta otomatik seçilecek marka: kullanıcı tek markaya bağlıysa o marka
+  defaultBrandId(): number | null {
+    const scope = this.authService.brandScope();
+    return scope?.length === 1 ? scope[0] : null;
+  }
 
   private loadInitialData(): BrandItem[] {
     try {
@@ -49,9 +67,9 @@ export class BrandService {
     }
   }
 
-  // Seçim listelerinde gösterilecek markalar (pasifler hariç, mevcut seçim korunur)
+  // Seçim listelerinde gösterilecek markalar (pasifler ve kullanıcının kapsamı dışındakiler hariç, mevcut seçim korunur)
   selectableBrands(selectedIds: number[] = []): BrandItem[] {
-    return this.brandList().filter(b => b.status === 'Aktif' || selectedIds.includes(b.id));
+    return this.visibleBrands().filter(b => b.status === 'Aktif' || selectedIds.includes(b.id));
   }
 
   brandName(id: number | null | undefined): string {

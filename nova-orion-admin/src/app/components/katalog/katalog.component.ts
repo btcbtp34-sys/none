@@ -137,7 +137,7 @@ export class KatalogComponent implements OnInit {
     this.formVersionIds = [...(item?.versionIds ?? [])];
     this.formCountryIds = [...(item?.countryIds ?? [])];
     this.formStatus = item?.status ?? 'Aktif';
-    this.formBrandId = item?.brandId ?? null;
+    this.formBrandId = item?.brandId ?? this.brandService.defaultBrandId();
     this.formError = '';
     this.showModal = true;
   }

@@ -5,6 +5,7 @@ import { RegionService, RegionItem } from '../../services/region.service';
 import { CountryService } from '../../services/country.service';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
+import { countryFlagUrl, onFlagError } from '../../shared/flags';
 
 @Component({
   selector: 'app-bolgeler',
@@ -14,6 +15,8 @@ import { TranslationService } from '../../services/translation.service';
   styleUrl: './bolgeler.component.css'
 })
 export class BolgelerComponent implements OnInit {
+  readonly countryFlagUrl = countryFlagUrl;
+  readonly onFlagError = onFlagError;
   regionService = inject(RegionService);
   countryService = inject(CountryService);
   pageTitleService = inject(PageTitleService);

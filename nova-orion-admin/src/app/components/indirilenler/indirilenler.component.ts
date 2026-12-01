@@ -124,7 +124,7 @@ export class IndirilenlerComponent implements OnInit {
     this.formSize = '';
     this.formRegion = 'Global';
     this.formPermission = 'all';
-    this.formBrandId = null;
+    this.formBrandId = this.brandService.defaultBrandId();
     this.showModal = true;
   }
 

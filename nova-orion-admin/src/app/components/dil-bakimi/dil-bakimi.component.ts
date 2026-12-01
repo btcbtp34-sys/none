@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
+import { languageFlagUrl, onFlagError } from '../../shared/flags';
 
 export interface TranslationItem {
   id: number;
@@ -41,6 +42,8 @@ export interface CategoryMeta {
   styleUrl: './dil-bakimi.component.css'
 })
 export class DilBakimiComponent implements OnInit {
+  readonly languageFlagUrl = languageFlagUrl;
+  readonly onFlagError = onFlagError;
   authService = inject(AuthService);
   pageTitleService = inject(PageTitleService);
   tsService = inject(TranslationService);

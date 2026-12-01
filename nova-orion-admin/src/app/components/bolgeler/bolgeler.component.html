@@ -44,7 +44,7 @@
                 <span class="count-pill">{{ getCountryCount(item.name) }} {{ tsService.translate('Ülke') }}</span>
                 <div class="country-mini-flags">
                   <span *ngFor="let country of getCountriesInRegion(item.name) | slice:0:5" class="country-mini-pill" [title]="tsService.translate(country.name)">
-                    {{ country.code }}
+                    <img class="country-mini-flag" [src]="countryFlagUrl(country.code)" alt="" (error)="onFlagError($event)" />{{ country.code }}
                   </span>
                   <span *ngIf="getCountriesInRegion(item.name).length > 5" class="country-mini-more">
                     +{{ getCountriesInRegion(item.name).length - 5 }}

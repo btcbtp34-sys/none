@@ -67,7 +67,7 @@ export class SssKategorileriComponent implements OnInit {
     this.formCategoryName = '';
     this.formModule = this.selectedModuleFilter !== 'ALL' ? this.selectedModuleFilter : 'SSS';
     this.formDescription = '';
-    this.formBrandId = null;
+    this.formBrandId = this.brandService.defaultBrandId();
   }
 
   saveCategory() {

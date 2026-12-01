@@ -51,8 +51,8 @@
         </div>
         <div class="filter-select-wrapper">
           <select class="filter-select" [(ngModel)]="filterBrand">
-            <option [ngValue]="'ALL'">{{ tsService.translate('Tüm Markalar') }}</option>
-            <option *ngFor="let b of brandService.brands()" [ngValue]="b.id">{{ b.name }}</option>
+            <option [ngValue]="'ALL'">{{ authService.brandScope() ? brandService.scopeLabel() : tsService.translate('Tüm Markalar') }}</option>
+            <option *ngFor="let b of authService.brandScope() ? [] : brandService.brands()" [ngValue]="b.id">{{ b.name }}</option>
           </select>
         </div>
       </div>

@@ -37,78 +37,76 @@
 
       <!-- Tab: Genel Bilgiler -->
       <fieldset class="ro-fieldset" [disabled]="readOnly">
-      <div *ngIf="activeTab === 'genel'" class="info-cards-grid">
-        <!-- Kart: Temel Bilgiler -->
-        <section class="info-card">
-          <header class="info-card-header">{{ tsService.translate('TEMEL BİLGİLER') }}</header>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Adı') }} *</label>
-            <input type="text" class="info-input" [(ngModel)]="formName" placeholder="—" />
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Açıklama') }}</label>
-            <textarea class="info-input" rows="1" [(ngModel)]="formDescription" placeholder="—"></textarea>
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Ürün Grubu') }} *</label>
-            <select class="info-input" [(ngModel)]="formGroupId">
-              <option [ngValue]="null" disabled>{{ tsService.translate('Seçiniz') }}</option>
-              <option *ngFor="let g of catalogService.items('urun-grubu')" [ngValue]="g.id">{{ tsService.translate(g.name) }}</option>
-            </select>
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Ürün Tipi') }}<span *ngIf="typeOptions.length"> *</span></label>
-            <select class="info-input" [(ngModel)]="formTypeId" [disabled]="!typeOptions.length">
-              <option [ngValue]="null">{{ typeOptions.length ? tsService.translate('Seçiniz') : '—' }}</option>
-              <option *ngFor="let t of typeOptions" [ngValue]="t.id">{{ tsService.translate(t.name) }}</option>
-            </select>
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Ürün Ailesi') }}<span *ngIf="familyOptions.length"> *</span></label>
-            <select class="info-input" [(ngModel)]="formFamilyId" [disabled]="!familyOptions.length">
-              <option [ngValue]="null">{{ familyOptions.length ? tsService.translate('Seçiniz') : '—' }}</option>
-              <option *ngFor="let f of familyOptions" [ngValue]="f.id">{{ tsService.translate(f.name) }}</option>
-            </select>
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Markasız Adı') }}</label>
-            <input type="text" class="info-input" [(ngModel)]="formUnbrandedName" placeholder="—" />
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Versiyon') }}</label>
-            <input type="text" class="info-input" [(ngModel)]="formVersion" placeholder="—" />
-          </div>
-          <div class="info-row">
-            <label class="info-label">{{ tsService.translate('Durum') }}</label>
-            <select class="info-input" [(ngModel)]="formStatus">
-              <option value="Aktif">{{ tsService.translate('Aktif') }}</option>
-              <option value="Pasif">{{ tsService.translate('Pasif') }}</option>
-            </select>
-          </div>
-        </section>
+      <!-- Kartlar "ürün kart.xlsx" sınıflandırmasına göre (data/product-card.ts) -->
+      <div *ngIf="activeTab === 'genel'" class="info-cards-grid spec-cards-grid">
+        <section *ngFor="let card of cards; trackBy: trackCard" class="info-card">
+          <header class="info-card-header spec-card-header">
+            <span>{{ tsService.translate(card.title) }}</span>
+            <span class="spec-card-count">{{ filledCount(card.fields) }}/{{ card.fields.length }}</span>
+          </header>
 
-        <!-- Kart: Boyut Bilgileri -->
-        <section class="info-card">
-          <header class="info-card-header">{{ tsService.translate('BOYUT BİLGİLERİ') }}</header>
-          <div class="info-row" *ngFor="let field of dimensionFields">
-            <label class="info-label">{{ tsService.translate(field.label) }}</label>
-            <div class="info-value-with-unit">
-              <input type="number" min="0" class="info-input" [(ngModel)]="formDimensions[field.key]" placeholder="—" />
-              <span class="info-unit">{{ field.unit }}</span>
-            </div>
-          </div>
-        </section>
+          <div class="info-row" *ngFor="let f of card.fields; trackBy: trackField">
+            <label class="info-label">
+              {{ tsService.translate(f.label) }}<span *ngIf="f.bind === 'name' || f.bind === 'group' || (f.bind === 'type' && typeOptions.length) || (f.bind === 'family' && familyOptions.length)"> *</span>
+            </label>
 
-        <!-- Kart: Kapasite Bilgileri -->
-        <section class="info-card">
-          <header class="info-card-header">{{ tsService.translate('KAPASİTE BİLGİLERİ') }}</header>
-          <div class="info-row" *ngFor="let field of capacityFields">
-            <label class="info-label">{{ tsService.translate(field.label) }}</label>
-            <div class="info-value-with-unit">
-              <input *ngIf="field.type === 'number'" type="number" min="0" class="info-input" [(ngModel)]="formCapacity[field.key]" placeholder="—" />
-              <input *ngIf="field.type === 'text'" type="text" class="info-input" [(ngModel)]="formCapacity[field.key]" placeholder="—" />
-              <span class="info-unit">{{ field.unit }}</span>
-            </div>
+            <ng-container [ngSwitch]="f.bind || f.kind">
+              <input *ngSwitchCase="'name'" type="text" class="info-input" [(ngModel)]="formName" placeholder="—" />
+              <input *ngSwitchCase="'unbrandedName'" type="text" class="info-input" [(ngModel)]="formUnbrandedName" placeholder="—" />
+              <textarea *ngSwitchCase="'description'" class="info-input" rows="1" [(ngModel)]="formDescription" placeholder="—"></textarea>
+              <input *ngSwitchCase="'version'" type="text" class="info-input" [(ngModel)]="formVersion" placeholder="—" />
+
+              <select *ngSwitchCase="'brand'" class="info-input" [(ngModel)]="formBrandId">
+                <option [ngValue]="null">{{ tsService.translate('Seçiniz') }}</option>
+                <option *ngFor="let b of brandService.selectableBrands(formBrandId !== null ? [formBrandId] : [])" [ngValue]="b.id">{{ b.name }}</option>
+              </select>
+              <select *ngSwitchCase="'group'" class="info-input" [(ngModel)]="formGroupId">
+                <option [ngValue]="null" disabled>{{ tsService.translate('Seçiniz') }}</option>
+                <option *ngFor="let g of catalogService.items('urun-grubu')" [ngValue]="g.id">{{ tsService.translate(g.name) }}</option>
+              </select>
+              <select *ngSwitchCase="'system'" class="info-input" [(ngModel)]="formSystemId" [disabled]="!systemOptions.length">
+                <option [ngValue]="null">{{ systemOptions.length ? tsService.translate('Seçiniz') : '—' }}</option>
+                <option *ngFor="let sys of systemOptions" [ngValue]="sys.id">{{ tsService.translate(sys.name) }}</option>
+              </select>
+              <select *ngSwitchCase="'type'" class="info-input" [(ngModel)]="formTypeId" [disabled]="!typeOptions.length">
+                <option [ngValue]="null">{{ typeOptions.length ? tsService.translate('Seçiniz') : '—' }}</option>
+                <option *ngFor="let t of typeOptions" [ngValue]="t.id">{{ tsService.translate(t.name) }}</option>
+              </select>
+              <select *ngSwitchCase="'family'" class="info-input" [(ngModel)]="formFamilyId" [disabled]="!familyOptions.length">
+                <option [ngValue]="null">{{ familyOptions.length ? tsService.translate('Seçiniz') : '—' }}</option>
+                <option *ngFor="let fam of familyOptions" [ngValue]="fam.id">{{ tsService.translate(fam.name) }}</option>
+              </select>
+              <select *ngSwitchCase="'status'" class="info-input" [(ngModel)]="formStatus">
+                <option value="Aktif">{{ tsService.translate('Aktif') }}</option>
+                <option value="Pasif">{{ tsService.translate('Pasif') }}</option>
+              </select>
+
+              <button *ngSwitchCase="'countries'" type="button" class="spec-link-btn" (click)="activeTab = 'iliskiler'">
+                {{ formCountryIds.length }} {{ tsService.translate('ülke') }} →
+              </button>
+              <button *ngSwitchCase="'images'" type="button" class="spec-link-btn" (click)="activeTab = 'gorseller'">
+                {{ totalImageCount }} {{ tsService.translate('görsel') }} →
+              </button>
+
+              <div *ngSwitchCase="'number'" class="info-value-with-unit">
+                <input type="number" min="0" step="any" class="info-input" [(ngModel)]="formSpecs[f.key]" placeholder="—" />
+                <span class="info-unit">{{ f.unit }}</span>
+              </div>
+              <input *ngSwitchCase="'date'" type="date" class="info-input" [(ngModel)]="formSpecs[f.key]" />
+              <select *ngSwitchCase="'yesno'" class="info-input" [(ngModel)]="formSpecs[f.key]">
+                <option [ngValue]="undefined">—</option>
+                <option value="yes">{{ tsService.translate('Evet') }}</option>
+                <option value="no">{{ tsService.translate('Hayır') }}</option>
+              </select>
+              <div *ngSwitchCase="'url'" class="info-value-with-unit">
+                <input type="url" class="info-input" [(ngModel)]="formSpecs[f.key]" placeholder="https://…" />
+                <a *ngIf="formSpecs[f.key]" class="spec-open-link" [href]="formSpecs[f.key]" target="_blank" rel="noopener" [title]="tsService.translate('Aç')">↗</a>
+              </div>
+              <div *ngSwitchDefault class="info-value-with-unit">
+                <input type="text" class="info-input" [(ngModel)]="formSpecs[f.key]" placeholder="—" />
+                <span *ngIf="f.unit" class="info-unit">{{ f.unit }}</span>
+              </div>
+            </ng-container>
           </div>
         </section>
       </div>

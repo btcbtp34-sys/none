@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { AF5301A_COMBINATIONS, CombinationRow } from '../data/af5301a-combinations';
+import { AF2_2C_SAMPLE_SPECS } from '../data/product-card';
 
 export type CatalogEntity = 'sistem' | 'urun-grubu' | 'urun-tipi' | 'urun-ailesi' | 'urun' | 'versiyon';
 
@@ -32,6 +33,8 @@ export interface CatalogItem {
   capacityRows?: CapacityRow[];
   // Sadece Ürün Ailesi: dış ünite kombinasyonları (Excel sütun anahtarı → değer)
   combinations?: CombinationRow[];
+  // Sadece Ürün: ürün kartındaki teknik özellikler (alan anahtarı → değer; bkz. data/product-card.ts)
+  specs?: Record<string, string>;
   status: CatalogStatus;
 }
 
@@ -166,6 +169,26 @@ export const CATALOG_ENTITIES: Record<CatalogEntity, CatalogEntityConfig> = {
 
 const STORAGE_KEY = 'nova_orion_catalog_v15';
 
+// "ürün kart.xlsx" örnek ürünü: AF2-2C ailesi (İç Ünite > Kaset, VRF) ve AF2-2C 22-1P ürünü
+const SAMPLE_AF2_2C_FAMILY: CatalogItem = {
+  id: 5, name: 'AF2-2C', description: '', parentIds: [4], productTypeId: 4, systemIds: [4], status: 'Aktif'
+};
+const SAMPLE_AF2_2C_PRODUCT: CatalogItem = {
+  id: 11,
+  name: 'AF2-2C 22-1P',
+  description: '',
+  parentIds: [4],
+  productTypeId: 4,
+  productFamilyId: 5,
+  systemIds: [4],
+  brandId: 1,
+  unbrandedName: 'AF2-2C 22-1P',
+  version: 'V8',
+  imageGroups: emptyImageGroups(),
+  specs: AF2_2C_SAMPLE_SPECS,
+  status: 'Aktif'
+};
+
 // [OutdoorDBc, TCkW, PIkW, IndoorWbc]; diğer sütunlar tüm satırlarda aynı
 const SAMPLE_AF5301A_CAPACITY_ROWS: CapacityRow[] = [
   [0, 22.78169154229, 3.2913190948247, 14],
@@ -240,9 +263,10 @@ const INITIAL_CATALOG: Record<CatalogEntity, CatalogItem[]> = {
     { id: 1, name: 'AF5301', description: '', parentIds: [2], systemIds: [1, 3, 4], imageGroups: SAMPLE_AF5301A_IMAGES, capacityRows: SAMPLE_AF5301A_CAPACITY_ROWS, combinations: AF5301A_COMBINATIONS, status: 'Aktif' },
     { id: 2, name: 'AF4300', description: '', parentIds: [2], systemIds: [1, 3, 4], status: 'Aktif' },
     { id: 3, name: 'AF2', description: '', parentIds: [4], systemIds: [1, 3, 4], status: 'Aktif' },
-    { id: 4, name: 'AF', description: '', parentIds: [4], systemIds: [1, 3, 4], status: 'Aktif' }
+    { id: 4, name: 'AF', description: '', parentIds: [4], systemIds: [1, 3, 4], status: 'Aktif' },
+    SAMPLE_AF2_2C_FAMILY
   ],
-  'urun': ['25-3', '28-3', '33-3', '40-3', '45-3', '50-3', '56-3', '62-3', '67-3', '73-3'].map((model, i) => ({
+  'urun': (['25-3', '28-3', '33-3', '40-3', '45-3', '50-3', '56-3', '62-3', '67-3', '73-3'].map((model, i) => ({
     id: i + 1,
     name: `AF5301A ${model}`,
     description: '',
@@ -254,7 +278,7 @@ const INITIAL_CATALOG: Record<CatalogEntity, CatalogItem[]> = {
     // İlk ürün, görsel sekmesinin dolu halini göstermek için örnek görsellerle gelir
     imageGroups: i === 0 ? SAMPLE_AF5301A_IMAGES : emptyImageGroups(),
     status: 'Aktif' as CatalogStatus
-  }))
+  })) as CatalogItem[]).concat([SAMPLE_AF2_2C_PRODUCT])
 };
 
 @Injectable({
@@ -331,6 +355,16 @@ export class CatalogService {
             const seed = INITIAL_CATALOG['urun-ailesi'].find(s => s.id === f.id && s.name === f.name);
             return { ...f, capacityRows: fromProducts.length ? fromProducts : seed?.capacityRows ?? [] };
           });
+          // Ürün kartı örneği: AF2-2C ailesi ve AF2-2C 22-1P ürünü kayıtlı veride yoksa eklenir
+          const nextId = (list: CatalogItem[]) => Math.max(0, ...list.map(i => i.id)) + 1;
+          let family = data['urun-ailesi'].find((f: CatalogItem) => f.name === SAMPLE_AF2_2C_FAMILY.name);
+          if (!family) {
+            family = { ...SAMPLE_AF2_2C_FAMILY, id: nextId(data['urun-ailesi']), capacityRows: [] };
+            data['urun-ailesi'] = [...data['urun-ailesi'], family];
+          }
+          if (!data['urun'].some((u: CatalogItem) => u.name === SAMPLE_AF2_2C_PRODUCT.name)) {
+            data['urun'] = [...data['urun'], { ...SAMPLE_AF2_2C_PRODUCT, id: nextId(data['urun']), productFamilyId: family.id }];
+          }
           // Marka alanı eklenmeden önce kaydedilmiş versiyonlar örnek verideki markayı alır
           data['versiyon'] = data['versiyon'].map((v: CatalogItem) => {
             if (v.brandId !== undefined) return v;

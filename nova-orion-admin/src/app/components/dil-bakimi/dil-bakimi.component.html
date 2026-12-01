@@ -603,7 +603,7 @@
               [class.active]="editingHtmlLang === l.code"
               (click)="switchHtmlLang(l.code)"
               [title]="tsService.translate('{lang} dilini düzenle').replace('{lang}', l.label)">
-              <span class="lang-flag">{{ l.flag }}</span>
+              <img class="lang-flag-img" [src]="languageFlagUrl(l.code)" alt="" (error)="onFlagError($event)" />
               <span class="lang-code">{{ l.code.toUpperCase() }}</span>
               <span *ngIf="isHtmlContent(getLangValue(editingHtmlItem, l.code))" class="lang-html-dot" [title]="tsService.translate('HTML İçerik Barındırıyor')">&lt;/&gt;</span>
             </button>

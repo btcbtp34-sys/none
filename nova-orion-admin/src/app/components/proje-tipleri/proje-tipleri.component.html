@@ -25,8 +25,8 @@
 
       <div class="filter-right-group">
         <select class="filter-select" [(ngModel)]="filterBrand">
-          <option value="ALL">{{ tsService.translate('Tüm Markalar') }}</option>
-          <option *ngFor="let b of brandService.brands()" [ngValue]="b.id">{{ b.name }}</option>
+          <option value="ALL">{{ authService.brandScope() ? brandService.scopeLabel() : tsService.translate('Tüm Markalar') }}</option>
+          <option *ngFor="let b of authService.brandScope() ? [] : brandService.brands()" [ngValue]="b.id">{{ b.name }}</option>
         </select>
 
         <div class="stats-counter-tag">

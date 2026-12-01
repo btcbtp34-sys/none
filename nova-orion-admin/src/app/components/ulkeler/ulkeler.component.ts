@@ -6,6 +6,7 @@ import { RegionService } from '../../services/region.service';
 import { AuthService } from '../../services/auth.service';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
+import { countryFlagUrl, onFlagError } from '../../shared/flags';
 
 export interface PredefinedCountry {
   code: string;
@@ -30,6 +31,8 @@ export interface RegionCountryGroup {
   styleUrl: './ulkeler.component.css'
 })
 export class UlkelerComponent implements OnInit {
+  readonly countryFlagUrl = countryFlagUrl;
+  readonly onFlagError = onFlagError;
   countryService = inject(CountryService);
   regionService = inject(RegionService);
   authService = inject(AuthService);

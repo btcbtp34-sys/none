@@ -64,7 +64,7 @@ export class ProjeTipleriComponent implements OnInit {
       this.editingId = null;
       this.formCode = '';
       this.formValue = '';
-      this.formBrandId = null;
+      this.formBrandId = this.brandService.defaultBrandId();
       this.formError = '';
     }
     this.showModal = true;

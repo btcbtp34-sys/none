@@ -20,7 +20,7 @@
         [class.active]="tsService.currentLang() === l.code"
         (click)="setLang(l.code)"
         [title]="l.label">
-        <span class="lang-flag">{{ l.flag }}</span>
+        <img class="lang-flag-img" [src]="languageFlagUrl(l.code)" alt="" (error)="onFlagError($event)" />
         <span class="lang-code">{{ l.label }}</span>
       </button>
     </div>

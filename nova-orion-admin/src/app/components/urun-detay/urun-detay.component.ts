@@ -6,11 +6,11 @@ import {
   CatalogService,
   CatalogItem,
   CatalogStatus,
-  ProductCapacity,
-  ProductDimensions,
   ProductImageGroups,
   emptyImageGroups
 } from '../../services/catalog.service';
+import { BrandService } from '../../services/brand.service';
+import { PRODUCT_CARDS, ProductCardField } from '../../data/product-card';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
 import { AuthService } from '../../services/auth.service';
@@ -34,6 +34,10 @@ export class UrunDetayComponent implements OnInit {
   pageTitleService = inject(PageTitleService);
   tsService = inject(TranslationService);
   authService = inject(AuthService);
+  brandService = inject(BrandService);
+
+  // Genel Bilgiler sekmesindeki kartlar "ürün kart.xlsx" sınıflandırmasına göredir
+  readonly cards = PRODUCT_CARDS;
 
   tabs: { id: ProductTab; label: string }[] = [
     { id: 'genel', label: 'Genel Bilgiler' },
@@ -55,27 +59,10 @@ export class UrunDetayComponent implements OnInit {
   formFamilyId: number | null = null;
   formStatus: CatalogStatus = 'Aktif';
   formImageGroups: ProductImageGroups = emptyImageGroups();
-  formDimensions: ProductDimensions = this.emptyDimensions();
-
-  dimensionFields: { key: keyof ProductDimensions; label: string; unit: string }[] = [
-    { key: 'width', label: 'En', unit: 'mm' },
-    { key: 'height', label: 'Boy', unit: 'mm' },
-    { key: 'depth', label: 'Derinlik', unit: 'mm' },
-    { key: 'netWeight', label: 'Net Ağırlık', unit: 'kg' },
-    { key: 'grossWeight', label: 'Brüt Ağırlık', unit: 'kg' }
-  ];
-
-  formCapacity: ProductCapacity = this.emptyCapacity();
-
-  capacityFields: { key: keyof ProductCapacity; label: string; unit: string; type: 'number' | 'text' }[] = [
-    { key: 'nominalCapacity', label: 'Nominal Kapasite', unit: 'kW', type: 'number' },
-    { key: 'powerSupply', label: 'Güç Kaynağı', unit: '', type: 'text' },
-    { key: 'coolingCapacity', label: 'Soğutma Kapasitesi', unit: 'kW', type: 'number' },
-    { key: 'coolingSensibleCapacity', label: 'Duyulur Soğutma Kapasitesi', unit: 'kW', type: 'number' },
-    { key: 'coolingPowerInput', label: 'Soğutma Güç Tüketimi', unit: 'W', type: 'number' },
-    { key: 'heatingCapacity', label: 'Isıtma Kapasitesi', unit: 'kW', type: 'number' },
-    { key: 'heatingPowerInput', label: 'Isıtma Güç Tüketimi', unit: 'W', type: 'number' }
-  ];
+  formBrandId: number | null = null;
+  formSystemId: number | null = null;
+  // Kartlardaki teknik özellikler (alan anahtarı → değer)
+  formSpecs: Record<string, string> = {};
 
   // İlişkiler
   formVersionIds: number[] = [];
@@ -106,8 +93,9 @@ export class UrunDetayComponent implements OnInit {
     this.formFamilyId = product?.productFamilyId ?? null;
     this.formStatus = product?.status ?? 'Aktif';
     this.formImageGroups = { ...emptyImageGroups(), ...product?.imageGroups };
-    this.formDimensions = { ...this.emptyDimensions(), ...product?.dimensions };
-    this.formCapacity = { ...this.emptyCapacity(), ...product?.capacity };
+    this.formBrandId = product?.brandId ?? (product ? null : this.brandService.defaultBrandId());
+    this.formSystemId = product?.systemIds?.[0] ?? null;
+    this.formSpecs = { ...this.legacySpecs(product), ...product?.specs };
     this.formVersionIds = [...(product?.versionIds ?? [])];
     this.formCountryIds = [...(product?.countryIds ?? [])];
     this.formError = '';
@@ -115,20 +103,28 @@ export class UrunDetayComponent implements OnInit {
     this.pageTitleService.setPage(product ? product.name : 'Yeni Ürün', 'Ürün detayları');
   }
 
-  private emptyDimensions(): ProductDimensions {
-    return { width: null, height: null, depth: null, netWeight: null, grossWeight: null };
-  }
-
-  private emptyCapacity(): ProductCapacity {
-    return {
-      nominalCapacity: null,
-      powerSupply: '',
-      coolingCapacity: null,
-      coolingSensibleCapacity: null,
-      coolingPowerInput: null,
-      heatingCapacity: null,
-      heatingPowerInput: null
+  // Eski Boyut / Kapasite kartlarındaki değerler yeni kart alanlarına taşınır (güç tüketimi W → kW)
+  private legacySpecs(product: CatalogItem | undefined): Record<string, string> {
+    const out: Record<string, string> = {};
+    const put = (key: string, value: number | string | null | undefined, divide = 1) => {
+      if (value === null || value === undefined || value === '') return;
+      out[key] = typeof value === 'number' ? String(+(value / divide).toFixed(4)) : value;
     };
+    const d = product?.dimensions;
+    const c = product?.capacity;
+    put('Width_mm', d?.width);
+    put('Height_mm', d?.height);
+    put('Depth_mm', d?.depth);
+    put('NetWeight_kg', d?.netWeight);
+    put('GrossWeight_kg', d?.grossWeight);
+    put('NominalCapacity_kW', c?.nominalCapacity);
+    put('PowerSupply', c?.powerSupply);
+    put('CoolingCapacity_kW', c?.coolingCapacity);
+    put('CoolingSensibleCapacity_kW', c?.coolingSensibleCapacity);
+    put('CoolingPowerInput_kW', c?.coolingPowerInput, 1000);
+    put('HeatingCapacity_kW', c?.heatingCapacity);
+    put('HeatingPowerInput_kW', c?.heatingPowerInput, 1000);
+    return out;
   }
 
   get formGroupId(): number | null {
@@ -140,6 +136,7 @@ export class UrunDetayComponent implements OnInit {
     // Grup değişince yeni gruba uymayan tip ve aile seçimlerini temizle
     if (!this.typeOptions.some(t => t.id === this.typeId)) this.typeId = null;
     this.resetFamilyIfInvalid();
+    this.resetSystemIfInvalid();
   }
 
   get formTypeId(): number | null {
@@ -149,10 +146,19 @@ export class UrunDetayComponent implements OnInit {
   set formTypeId(id: number | null) {
     this.typeId = id;
     this.resetFamilyIfInvalid();
+    this.resetSystemIfInvalid();
   }
 
   private resetFamilyIfInvalid() {
     if (!this.familyOptions.some(f => f.id === this.formFamilyId)) this.formFamilyId = null;
+  }
+
+  private resetSystemIfInvalid() {
+    if (!this.systemOptions.some(sys => sys.id === this.formSystemId)) this.formSystemId = null;
+  }
+
+  get systemOptions(): CatalogItem[] {
+    return this.catalogService.systemOptions(this.groupId, this.typeId);
   }
 
   get typeOptions(): CatalogItem[] {
@@ -206,8 +212,9 @@ export class UrunDetayComponent implements OnInit {
       imageGroups: this.formImageGroups,
       versionIds: this.formVersionIds,
       countryIds: this.formCountryIds,
-      dimensions: { ...this.formDimensions },
-      capacity: { ...this.formCapacity, powerSupply: this.formCapacity.powerSupply.trim() },
+      brandId: this.formBrandId,
+      systemIds: this.formSystemId !== null ? [this.formSystemId] : [],
+      specs: this.cleanSpecs(),
       status: this.formStatus
     };
 
@@ -229,6 +236,42 @@ export class UrunDetayComponent implements OnInit {
       );
     }
   }
+
+  // Boş bırakılan alanlar kaydedilmez
+  private cleanSpecs(): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const [key, value] of Object.entries(this.formSpecs)) {
+      const text = value === null || value === undefined ? '' : String(value).trim();
+      if (text) out[key] = text;
+    }
+    return out;
+  }
+
+  // Kart başlığındaki sayaç: doldurulan alan / toplam alan
+  filledCount(fields: ProductCardField[]): number {
+    return fields.filter(f => this.isFilled(f)).length;
+  }
+
+  private isFilled(f: ProductCardField): boolean {
+    switch (f.bind) {
+      case 'name': return !!this.formName.trim();
+      case 'unbrandedName': return !!this.formUnbrandedName.trim();
+      case 'description': return !!this.formDescription.trim();
+      case 'brand': return this.formBrandId !== null;
+      case 'group': return this.groupId !== null;
+      case 'system': return this.formSystemId !== null;
+      case 'family': return this.formFamilyId !== null;
+      case 'type': return this.typeId !== null;
+      case 'version': return !!this.formVersion.trim();
+      case 'status': return true;
+      case 'countries': return this.formCountryIds.length > 0;
+      case 'images': return this.totalImageCount > 0;
+      default: return !!String(this.formSpecs[f.key] ?? '').trim();
+    }
+  }
+
+  trackCard = (_: number, card: { title: string }) => card.title;
+  trackField = (_: number, field: ProductCardField) => field.key;
 
   private showError(message: string) {
     this.formError = this.tsService.translate(message);

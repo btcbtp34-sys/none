@@ -5,6 +5,7 @@ import { LanguageService, LanguageItem } from '../../services/language.service';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
 import { AuthService } from '../../services/auth.service';
+import { languageFlagUrl, onFlagError } from '../../shared/flags';
 
 @Component({
   selector: 'app-dil-yonetimi',
@@ -14,6 +15,8 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './dil-yonetimi.component.css'
 })
 export class DilYonetimiComponent implements OnInit {
+  readonly languageFlagUrl = languageFlagUrl;
+  readonly onFlagError = onFlagError;
   langService = inject(LanguageService);
   authService = inject(AuthService);
   pageTitleService = inject(PageTitleService);

@@ -393,3 +393,47 @@ select.info-input {
   color: #0f172a;
   opacity: 1;
 }
+
+/* Ürün kartı: Excel sınıflandırmasındaki kartlar */
+.spec-cards-grid {
+  align-items: start;
+}
+
+.spec-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spec-card-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0;
+}
+
+.spec-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e11d48;
+  cursor: pointer;
+  text-align: right;
+}
+
+.spec-link-btn:hover {
+  text-decoration: underline;
+}
+
+.spec-open-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e11d48;
+  text-decoration: none;
+}

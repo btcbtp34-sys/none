@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService, SAMPLE_ACCOUNTS, SampleAccount } from '../../services/auth.service';
 import { ProjectService } from '../../services/project.service';
 import { TranslationService, SupportedLang } from '../../services/translation.service';
+import { languageFlagUrl, onFlagError } from '../../shared/flags';
 
 export type LoginStep = 'PORTAL_CHOICE' | 'EMAIL' | 'PASSWORD' | 'PROJECT_CHOICE';
 
@@ -16,6 +17,8 @@ export type LoginStep = 'PORTAL_CHOICE' | 'EMAIL' | 'PASSWORD' | 'PROJECT_CHOICE
   styleUrl: './sso-login.component.css'
 })
 export class SsoLoginComponent {
+  readonly languageFlagUrl = languageFlagUrl;
+  readonly onFlagError = onFlagError;
   authService = inject(AuthService);
   projectService = inject(ProjectService);
   tsService = inject(TranslationService);

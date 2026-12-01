@@ -61,7 +61,7 @@
               <td class="text-center"><span class="index-text">{{ i + 1 }}</span></td>
               <td>
                 <div class="country-cell">
-                  <img [src]="'flags/' + item.code.toLowerCase() + '.svg'" [alt]="tsService.translate(item.name)" class="country-table-flag" onerror="this.style.display='none'" />
+                  <img [src]="countryFlagUrl(item.code)" [alt]="tsService.translate(item.name)" class="country-table-flag" (error)="onFlagError($event)" />
                   <span class="country-name-text">{{ tsService.translate(item.name) }}</span>
                   <span *ngIf="item.state" class="state-pill" [title]="tsService.translate('Eyalet') + ': ' + item.state">
                     {{ item.state }}

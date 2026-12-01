@@ -886,3 +886,13 @@
   color: #94a3b8;
   flex-shrink: 0;
 }
+
+/* Bayrak görseli (emoji bayraklar Windows'ta görünmediği için) */
+.lang-flag-img {
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+  flex: 0 0 auto;
+}
