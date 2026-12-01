@@ -26,6 +26,13 @@ export class CountryService {
     { id: 7, code: 'IT', name: 'İtalya', region: 'Avrupa', defaultLang: 'IT', usedLanguages: ['IT'], timezone: 'Europe/Rome', status: 'Aktif' },
     { id: 8, code: 'ES', name: 'İspanya', region: 'Avrupa', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'Europe/Madrid', status: 'Aktif' },
     { id: 9, code: 'NL', name: 'Hollanda', region: 'Avrupa', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Europe/Amsterdam', status: 'Aktif' },
+    // Orta Doğu ve Afrika (MEA)
+    { id: 10, code: 'AE', name: 'Birleşik Arap Emirlikleri', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Dubai', status: 'Aktif' },
+    { id: 11, code: 'SA', name: 'Suudi Arabistan', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Riyadh', status: 'Aktif' },
+    { id: 12, code: 'QA', name: 'Katar', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Qatar', status: 'Aktif' },
+    { id: 13, code: 'EG', name: 'Mısır', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Africa/Cairo', status: 'Aktif' },
+    { id: 14, code: 'ZA', name: 'Güney Afrika', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Africa/Johannesburg', status: 'Aktif' },
+    { id: 15, code: 'MA', name: 'Fas', region: 'Orta Doğu ve Afrika', defaultLang: 'Français (FR)', usedLanguages: ['Français'], timezone: 'Africa/Casablanca', status: 'Aktif' },
   ]);
 
   countries = this.countriesList.asReadonly();

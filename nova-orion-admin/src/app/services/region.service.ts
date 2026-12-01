@@ -33,6 +33,13 @@ export class RegionService {
       name: 'Amerika',
       description: 'Kuzey ve Güney Amerika ülkeleri ile eyaletleri',
       status: 'Aktif'
+    },
+    {
+      id: 4,
+      code: 'MEA',
+      name: 'Orta Doğu ve Afrika',
+      description: 'Orta Doğu ve Afrika kıtası ülkeleri',
+      status: 'Aktif'
     }
   ]);
 

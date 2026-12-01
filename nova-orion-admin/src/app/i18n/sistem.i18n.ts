@@ -219,5 +219,19 @@ export const SISTEM_TRANSLATIONS: TranslationEntries = {
   'Şifreyi gizle': { tr: 'Şifreyi gizle', en: 'Hide password' },
   'Giriş': { tr: 'Giriş', en: 'Sign in' },
   'Kullanıcı adı ve şifre giriniz.': { tr: 'Kullanıcı adı ve şifre giriniz.', en: 'Enter your username and password.' },
-  'Kullanıcı adı veya şifre hatalı.': { tr: 'Kullanıcı adı veya şifre hatalı.', en: 'Username or password is incorrect.' }
+  'Kullanıcı adı veya şifre hatalı.': { tr: 'Kullanıcı adı veya şifre hatalı.', en: 'Username or password is incorrect.' },
+  // Orta Doğu ve Afrika (MEA) bölgesi ve ülkeleri
+  'Orta Doğu ve Afrika': { tr: 'Orta Doğu ve Afrika', en: 'Middle East and Africa' },
+  'Orta Doğu ve Afrika kıtası ülkeleri': { tr: 'Orta Doğu ve Afrika kıtası ülkeleri', en: 'Countries of the Middle East and Africa' },
+  'Kuveyt': { tr: 'Kuveyt', en: 'Kuwait' },
+  'Bahreyn': { tr: 'Bahreyn', en: 'Bahrain' },
+  'Umman': { tr: 'Umman', en: 'Oman' },
+  'Ürdün': { tr: 'Ürdün', en: 'Jordan' },
+  'İsrail': { tr: 'İsrail', en: 'Israel' },
+  'Fas': { tr: 'Fas', en: 'Morocco' },
+  'Tunus': { tr: 'Tunus', en: 'Tunisia' },
+  'Cezayir': { tr: 'Cezayir', en: 'Algeria' },
+  'Güney Afrika': { tr: 'Güney Afrika', en: 'South Africa' },
+  'Nijerya': { tr: 'Nijerya', en: 'Nigeria' },
+  'Kenya': { tr: 'Kenya', en: 'Kenya' }
 };

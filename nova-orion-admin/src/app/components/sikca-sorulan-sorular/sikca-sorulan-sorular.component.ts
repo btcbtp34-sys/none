@@ -109,8 +109,8 @@ export class SikcaSorulanSorularComponent implements OnInit {
         ]
       },
       {
-        name: 'Orta Doğu & Afrika',
-        code: 'MENA',
+        name: 'Orta Doğu ve Afrika',
+        code: 'MEA',
         expanded: false,
         countries: [
           { code: 'AE', name: 'Birleşik Arap Emirlikleri', checked: true },

@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-export type DownloadRegion = 'Global' | 'Avrupa' | 'Asya Pasifik' | 'Amerika';
+export type DownloadRegion = 'Global' | 'Avrupa' | 'Asya Pasifik' | 'Amerika' | 'Orta Doğu ve Afrika';
 
 export interface DownloadItem {
   id: number;

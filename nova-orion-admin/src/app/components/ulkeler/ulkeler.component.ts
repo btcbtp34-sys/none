@@ -92,6 +92,23 @@ export class UlkelerComponent implements OnInit {
     { code: 'PH', name: 'Filipinler', region: 'Asya Pasifik', timezone: 'Asia/Manila (UTC+08:00)', defaultLang: 'English' },
     { code: 'VN', name: 'Vietnam', region: 'Asya Pasifik', timezone: 'Asia/Ho_Chi_Minh (UTC+07:00)', defaultLang: 'English' },
 
+    // Orta Doğu ve Afrika (Middle East and Africa)
+    { code: 'AE', name: 'Birleşik Arap Emirlikleri', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Dubai (UTC+04:00)', defaultLang: 'English' },
+    { code: 'SA', name: 'Suudi Arabistan', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Riyadh (UTC+03:00)', defaultLang: 'English' },
+    { code: 'QA', name: 'Katar', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Qatar (UTC+03:00)', defaultLang: 'English' },
+    { code: 'KW', name: 'Kuveyt', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Kuwait (UTC+03:00)', defaultLang: 'English' },
+    { code: 'BH', name: 'Bahreyn', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Bahrain (UTC+03:00)', defaultLang: 'English' },
+    { code: 'OM', name: 'Umman', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Muscat (UTC+04:00)', defaultLang: 'English' },
+    { code: 'JO', name: 'Ürdün', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Amman (UTC+03:00)', defaultLang: 'English' },
+    { code: 'IL', name: 'İsrail', region: 'Orta Doğu ve Afrika', timezone: 'Asia/Jerusalem (UTC+02:00)', defaultLang: 'English' },
+    { code: 'EG', name: 'Mısır', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Cairo (UTC+02:00)', defaultLang: 'English' },
+    { code: 'MA', name: 'Fas', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Casablanca (UTC+01:00)', defaultLang: 'Français' },
+    { code: 'TN', name: 'Tunus', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Tunis (UTC+01:00)', defaultLang: 'Français' },
+    { code: 'DZ', name: 'Cezayir', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Algiers (UTC+01:00)', defaultLang: 'Français' },
+    { code: 'ZA', name: 'Güney Afrika', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Johannesburg (UTC+02:00)', defaultLang: 'English' },
+    { code: 'NG', name: 'Nijerya', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Lagos (UTC+01:00)', defaultLang: 'English' },
+    { code: 'KE', name: 'Kenya', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Nairobi (UTC+03:00)', defaultLang: 'English' },
+
     // Amerika (Americas)
     { 
       code: 'US', 
