@@ -3,16 +3,19 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet } from '@angular/router';
 import { SsoLoginComponent } from './components/sso-login/sso-login.component';
 import { AuthService } from './services/auth.service';
+import { SiteGateService } from './services/site-gate.service';
+import { SiteGateComponent } from './components/site-gate/site-gate.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, SsoLoginComponent],
+  imports: [CommonModule, RouterOutlet, SsoLoginComponent, SiteGateComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   authService = inject(AuthService);
+  gate = inject(SiteGateService);
   router = inject(Router);
 
   isBackofficeLoginRoute(): boolean {

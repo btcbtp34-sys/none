@@ -211,5 +211,13 @@ export const SISTEM_TRANSLATIONS: TranslationEntries = {
   'Project Orion markası': { tr: 'Project Orion markası', en: 'Project Orion brand' },
   'Lütfen bir marka seçiniz.': { tr: 'Lütfen bir marka seçiniz.', en: 'Please select a brand.' },
   'Lütfen en az bir marka seçiniz.': { tr: 'Lütfen en az bir marka seçiniz.', en: 'Please select at least one brand.' },
-  'Tüm Markalar': { tr: 'Tüm Markalar', en: 'All Brands' }
+  'Tüm Markalar': { tr: 'Tüm Markalar', en: 'All Brands' },
+  // Erişim kilidi ekranı
+  'Devam etmek için kullanıcı adı ve şifrenizi girin.': { tr: 'Devam etmek için kullanıcı adı ve şifrenizi girin.', en: 'Enter your username and password to continue.' },
+  'Kullanıcı adı': { tr: 'Kullanıcı adı', en: 'Username' },
+  'Şifreyi göster': { tr: 'Şifreyi göster', en: 'Show password' },
+  'Şifreyi gizle': { tr: 'Şifreyi gizle', en: 'Hide password' },
+  'Giriş': { tr: 'Giriş', en: 'Sign in' },
+  'Kullanıcı adı ve şifre giriniz.': { tr: 'Kullanıcı adı ve şifre giriniz.', en: 'Enter your username and password.' },
+  'Kullanıcı adı veya şifre hatalı.': { tr: 'Kullanıcı adı veya şifre hatalı.', en: 'Username or password is incorrect.' }
 };

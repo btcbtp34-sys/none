@@ -1,2 +1,6 @@
-<app-sso-login *ngIf="isBackofficeLoginRoute()"></app-sso-login>
-<router-outlet *ngIf="!isBackofficeLoginRoute()"></router-outlet>
+<!-- Erişim kilidi: kullanıcı adı ve şifre girilmeden uygulamanın hiçbir sayfası açılmaz -->
+<app-site-gate *ngIf="!gate.unlocked()"></app-site-gate>
+<ng-container *ngIf="gate.unlocked()">
+  <app-sso-login *ngIf="isBackofficeLoginRoute()"></app-sso-login>
+  <router-outlet *ngIf="!isBackofficeLoginRoute()"></router-outlet>
+</ng-container>

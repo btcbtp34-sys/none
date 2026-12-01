@@ -1,0 +1,33 @@
+<div class="gate-page">
+  <div class="gate-lang">
+    <button type="button" [class.on]="tsService.currentLang() === 'tr'" (click)="setLang('tr')">TR</button>
+    <button type="button" [class.on]="tsService.currentLang() === 'en'" (click)="setLang('en')">EN</button>
+  </div>
+
+  <form class="gate-card" (ngSubmit)="submit()" autocomplete="off">
+    <div class="gate-lock">
+      <svg viewBox="0 0 192 192" fill="currentColor"><use href="icons/bosch-icons.svg#lock-closed"></use></svg>
+    </div>
+    <h1 class="gate-title">Nova &amp; Orion</h1>
+    <p class="gate-subtitle">{{ tsService.translate('Devam etmek için kullanıcı adı ve şifrenizi girin.') }}</p>
+
+    <label class="gate-field">
+      <span>{{ tsService.translate('Kullanıcı adı') }}</span>
+      <input name="username" type="text" [(ngModel)]="username" autofocus />
+    </label>
+
+    <label class="gate-field">
+      <span>{{ tsService.translate('Şifre') }}</span>
+      <div class="gate-password">
+        <input name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" />
+        <button type="button" class="gate-eye" (click)="showPassword = !showPassword" [title]="tsService.translate(showPassword ? 'Şifreyi gizle' : 'Şifreyi göster')">
+          {{ tsService.translate(showPassword ? 'Gizle' : 'Göster') }}
+        </button>
+      </div>
+    </label>
+
+    <p *ngIf="error" class="gate-error">{{ tsService.translate(error) }}</p>
+
+    <button type="submit" class="gate-submit">{{ tsService.translate('Giriş') }}</button>
+  </form>
+</div>
