@@ -44,7 +44,7 @@ export class SalesChannelService {
       brandId: 1,
       code: 'SC-NOVA-AMER',
       countries: ['Amerika Birleşik Devletleri', 'Kanada'],
-      region: 'Amerika',
+      region: 'Kuzey Amerika',
       status: 'Aktif',
       description: 'Kuzey Amerika ticari bina ve VRF projelendirme kanalı'
     },

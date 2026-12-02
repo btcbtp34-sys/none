@@ -109,11 +109,11 @@ export class UlkelerComponent implements OnInit {
     { code: 'NG', name: 'Nijerya', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Lagos (UTC+01:00)', defaultLang: 'English' },
     { code: 'KE', name: 'Kenya', region: 'Orta Doğu ve Afrika', timezone: 'Africa/Nairobi (UTC+03:00)', defaultLang: 'English' },
 
-    // Amerika (Americas)
+    // Kuzey Amerika ve Latin Amerika
     { 
       code: 'US', 
       name: 'Amerika Birleşik Devletleri', 
-      region: 'Amerika', 
+      region: 'Kuzey Amerika', 
       timezone: 'America/New_York (UTC-05:00)', 
       defaultLang: 'English',
       states: [
@@ -127,7 +127,7 @@ export class UlkelerComponent implements OnInit {
     { 
       code: 'CA', 
       name: 'Kanada', 
-      region: 'Amerika', 
+      region: 'Kuzey Amerika', 
       timezone: 'America/Toronto (UTC-05:00)', 
       defaultLang: 'English',
       states: ['Ontario', 'Quebec', 'British Columbia', 'Alberta', 'Manitoba', 'Nova Scotia']
@@ -135,13 +135,19 @@ export class UlkelerComponent implements OnInit {
     { 
       code: 'BR', 
       name: 'Brezilya', 
-      region: 'Amerika', 
+      region: 'Latin Amerika', 
       timezone: 'America/Sao_Paulo (UTC-03:00)', 
       defaultLang: 'English',
       states: ['São Paulo', 'Rio de Janeiro', 'Minas Gerais', 'Bahia', 'Paraná']
     },
-    { code: 'MX', name: 'Meksika', region: 'Amerika', timezone: 'America/Mexico_City (UTC-06:00)', defaultLang: 'Español' },
-    { code: 'AR', name: 'Arjantin', region: 'Amerika', timezone: 'America/Argentina/Buenos_Aires (UTC-03:00)', defaultLang: 'Español' }
+    { code: 'MX', name: 'Meksika', region: 'Latin Amerika', timezone: 'America/Mexico_City (UTC-06:00)', defaultLang: 'Español' },
+    { code: 'AR', name: 'Arjantin', region: 'Latin Amerika', timezone: 'America/Argentina/Buenos_Aires (UTC-03:00)', defaultLang: 'Español' },
+    { code: 'CL', name: 'Şili', region: 'Latin Amerika', timezone: 'America/Santiago (UTC-04:00)', defaultLang: 'Español' },
+    { code: 'CO', name: 'Kolombiya', region: 'Latin Amerika', timezone: 'America/Bogota (UTC-05:00)', defaultLang: 'Español' },
+    { code: 'PE', name: 'Peru', region: 'Latin Amerika', timezone: 'America/Lima (UTC-05:00)', defaultLang: 'Español' },
+    { code: 'UY', name: 'Uruguay', region: 'Latin Amerika', timezone: 'America/Montevideo (UTC-03:00)', defaultLang: 'Español' },
+    { code: 'PA', name: 'Panama', region: 'Latin Amerika', timezone: 'America/Panama (UTC-05:00)', defaultLang: 'Español' },
+    { code: 'CR', name: 'Kosta Rika', region: 'Latin Amerika', timezone: 'America/Costa_Rica (UTC-06:00)', defaultLang: 'Español' }
   ];
 
   // ALL languages pre-selected by default as requested!
@@ -216,7 +222,7 @@ export class UlkelerComponent implements OnInit {
   }
 
   isAmericasSelected(): boolean {
-    return this.formRegion === 'Amerika' || this.formRegion === 'AMER' || this.formCode.toUpperCase() === 'US';
+    return this.formRegion === 'Kuzey Amerika' || this.formRegion === 'NA' || this.formCode.toUpperCase() === 'US';
   }
 
   hasStates(): boolean {

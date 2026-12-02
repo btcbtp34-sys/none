@@ -84,15 +84,24 @@ export class SikcaSorulanSorularComponent implements OnInit {
         ]
       },
       {
-        name: 'Amerika',
-        code: 'AMER',
+        name: 'Kuzey Amerika',
+        code: 'NA',
         expanded: false,
         countries: [
           { code: 'US', name: 'Amerika Birleşik Devletleri', checked: true },
-          { code: 'CA', name: 'Kanada', checked: true },
-          { code: 'BR', name: 'Brezilya', checked: true },
+          { code: 'CA', name: 'Kanada', checked: true }
+        ]
+      },
+      {
+        name: 'Latin Amerika',
+        code: 'LATAM',
+        expanded: false,
+        countries: [
           { code: 'MX', name: 'Meksika', checked: true },
-          { code: 'AR', name: 'Arjantin', checked: true }
+          { code: 'BR', name: 'Brezilya', checked: true },
+          { code: 'AR', name: 'Arjantin', checked: true },
+          { code: 'CL', name: 'Şili', checked: true },
+          { code: 'CO', name: 'Kolombiya', checked: true }
         ]
       },
       {

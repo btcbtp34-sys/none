@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-export type DownloadRegion = 'Global' | 'Avrupa' | 'Asya Pasifik' | 'Amerika' | 'Orta Doğu ve Afrika';
+export type DownloadRegion = 'Global' | 'Avrupa' | 'Asya Pasifik' | 'Kuzey Amerika' | 'Latin Amerika' | 'Orta Doğu ve Afrika';
 
 export interface DownloadItem {
   id: number;
@@ -99,7 +99,7 @@ export class DownloadService {
       permission: 'logged_in',
       permissionText: 'Sadece Giriş Yapanlar',
       iconType: 'pdf',
-      region: 'Amerika',
+      region: 'Kuzey Amerika',
       brandId: 2,
       status: 'Aktif',
       countryStatus: {

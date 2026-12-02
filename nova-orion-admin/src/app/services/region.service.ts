@@ -29,9 +29,9 @@ export class RegionService {
     },
     {
       id: 3,
-      code: 'AMER',
-      name: 'Amerika',
-      description: 'Kuzey ve Güney Amerika ülkeleri ile eyaletleri',
+      code: 'NA',
+      name: 'Kuzey Amerika',
+      description: 'Amerika Birleşik Devletleri ve Kanada, eyaletleriyle',
       status: 'Aktif'
     },
     {
@@ -39,6 +39,13 @@ export class RegionService {
       code: 'MEA',
       name: 'Orta Doğu ve Afrika',
       description: 'Orta Doğu ve Afrika kıtası ülkeleri',
+      status: 'Aktif'
+    },
+    {
+      id: 5,
+      code: 'LATAM',
+      name: 'Latin Amerika',
+      description: 'Orta ve Güney Amerika ile Karayipler ülkeleri',
       status: 'Aktif'
     }
   ]);

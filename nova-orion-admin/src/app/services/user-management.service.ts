@@ -103,7 +103,9 @@ export class UserManagementService {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map((u: UserManagementItem) => (u.scope === 'Amerika' ? { ...u, scope: 'Kuzey Amerika' } : u));
+        }
       }
     } catch {}
     return INITIAL_USERS;

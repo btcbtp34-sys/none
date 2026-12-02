@@ -116,8 +116,8 @@ const COUNTRIES: CountrySeed[] = [
   { name: 'İtalya', code: 'IT', region: 'Avrupa', weight: 2, salesChannel: '', cities: ['Milan', 'Rome'], users: [{ name: 'Marco Rossi', type: 'external' }] },
   { name: 'İspanya', code: 'ES', region: 'Avrupa', weight: 2, salesChannel: '', cities: ['Madrid', 'Barcelona'], users: [{ name: 'Lucia Garcia', type: 'external' }] },
   { name: 'Hollanda', code: 'NL', region: 'Avrupa', weight: 1, salesChannel: '', cities: ['Amsterdam'], users: [{ name: 'Daan de Vries', type: 'external' }] },
-  { name: 'Amerika Birleşik Devletleri', code: 'US', region: 'Amerika', weight: 5, salesChannel: 'SC-NOVA-AMER', cities: ['New York', 'Chicago', 'Dallas'], users: [{ name: 'John Miller', type: 'external' }, { name: 'Olivia Brown', type: 'internal' }] },
-  { name: 'Kanada', code: 'CA', region: 'Amerika', weight: 3, salesChannel: 'SC-NOVA-AMER', cities: ['Toronto', 'Vancouver'], users: [{ name: 'Liam Tremblay', type: 'external' }] },
+  { name: 'Amerika Birleşik Devletleri', code: 'US', region: 'Kuzey Amerika', weight: 5, salesChannel: 'SC-NOVA-AMER', cities: ['New York', 'Chicago', 'Dallas'], users: [{ name: 'John Miller', type: 'external' }, { name: 'Olivia Brown', type: 'internal' }] },
+  { name: 'Kanada', code: 'CA', region: 'Kuzey Amerika', weight: 3, salesChannel: 'SC-NOVA-AMER', cities: ['Toronto', 'Vancouver'], users: [{ name: 'Liam Tremblay', type: 'external' }] },
   { name: 'Japonya', code: 'JP', region: 'Asya Pasifik', weight: 3, salesChannel: 'SC-APAC-04', cities: ['Tokyo', 'Osaka'], users: [{ name: 'Kenji Sato', type: 'external' }, { name: 'Yuki Mori', type: 'internal' }] }
 ];
 
@@ -315,7 +315,7 @@ const BUSINESS_ADMINS: Record<string, string> = {
   'Avrupa|1': 'Selin Aydın',
   'Avrupa|2': 'Markus Bauer',
   'Asya Pasifik|2': 'Hiro Tanaka',
-  'Amerika|1': 'Daniel Brooks'
+  'Kuzey Amerika|1': 'Daniel Brooks'
 };
 
 export type ReportPeriodMode = 'monthly' | 'yearly';

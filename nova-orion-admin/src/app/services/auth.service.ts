@@ -136,7 +136,7 @@ export class AuthService {
       name: 'Region Admin (North America)',
       role: 'REGION_ADMIN',
       roleTitle: 'Region Admin (Kuzey Amerika)',
-      assignedRegion: 'Amerika',
+      assignedRegion: 'Kuzey Amerika',
       avatarInitials: 'NA',
       token: 'sso-jwt-region-na-token-2026'
     },
@@ -170,7 +170,7 @@ export class AuthService {
       name: 'Country Admin (CA)',
       role: 'COUNTRY_ADMIN',
       roleTitle: 'Country Admin (Kanada)',
-      assignedRegion: 'Amerika',
+      assignedRegion: 'Kuzey Amerika',
       assignedCountry: 'Kanada',
       assignedLang: 'English',
       avatarInitials: 'CA',
@@ -191,7 +191,8 @@ export class AuthService {
       if (typeof window !== 'undefined' && window.localStorage) {
         const saved = localStorage.getItem('nova_auth_user');
         if (saved) {
-          return JSON.parse(saved);
+          const user = JSON.parse(saved) as UserProfile;
+          return user.assignedRegion === 'Amerika' ? { ...user, assignedRegion: 'Kuzey Amerika' } : user;
         }
       }
     } catch (e) {}
@@ -316,7 +317,7 @@ export class AuthService {
       role = 'SUPER_ADMIN';
     } else if (trimmed.includes('region') || trimmed.includes('eu') || trimmed.includes('apac') || trimmed.includes('amer')) {
       role = 'REGION_ADMIN';
-      region = trimmed.includes('apac') ? 'Asya Pasifik' : trimmed.includes('amer') ? 'Amerika' : 'Avrupa';
+      region = trimmed.includes('apac') ? 'Asya Pasifik' : trimmed.includes('latam') ? 'Latin Amerika' : trimmed.includes('amer') ? 'Kuzey Amerika' : 'Avrupa';
     }
 
     const newUser: UserProfile = {

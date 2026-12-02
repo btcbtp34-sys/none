@@ -233,5 +233,15 @@ export const SISTEM_TRANSLATIONS: TranslationEntries = {
   'Cezayir': { tr: 'Cezayir', en: 'Algeria' },
   'Güney Afrika': { tr: 'Güney Afrika', en: 'South Africa' },
   'Nijerya': { tr: 'Nijerya', en: 'Nigeria' },
-  'Kenya': { tr: 'Kenya', en: 'Kenya' }
+  'Kenya': { tr: 'Kenya', en: 'Kenya' },
+  // Kuzey Amerika ve Latin Amerika bölgeleri ve ülkeleri
+  'Latin Amerika': { tr: 'Latin Amerika', en: 'Latin America' },
+  'Amerika Birleşik Devletleri ve Kanada, eyaletleriyle': { tr: 'Amerika Birleşik Devletleri ve Kanada, eyaletleriyle', en: 'United States and Canada, with their states' },
+  'Orta ve Güney Amerika ile Karayipler ülkeleri': { tr: 'Orta ve Güney Amerika ile Karayipler ülkeleri', en: 'Countries of Central and South America and the Caribbean' },
+  'Şili': { tr: 'Şili', en: 'Chile' },
+  'Kolombiya': { tr: 'Kolombiya', en: 'Colombia' },
+  'Peru': { tr: 'Peru', en: 'Peru' },
+  'Uruguay': { tr: 'Uruguay', en: 'Uruguay' },
+  'Panama': { tr: 'Panama', en: 'Panama' },
+  'Kosta Rika': { tr: 'Kosta Rika', en: 'Costa Rica' }
 };

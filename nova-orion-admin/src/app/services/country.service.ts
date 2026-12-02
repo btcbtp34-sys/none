@@ -21,11 +21,19 @@ export class CountryService {
     { id: 2, code: 'DE', name: 'Almanya', region: 'Avrupa', defaultLang: 'Deutsch (DE)', usedLanguages: ['Deutsch'], timezone: 'Europe/Berlin', status: 'Aktif' },
     { id: 3, code: 'GB', name: 'Birleşik Krallık', region: 'Avrupa', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Europe/London', status: 'Aktif' },
     { id: 4, code: 'FR', name: 'Fransa', region: 'Avrupa', defaultLang: 'Français (FR)', usedLanguages: ['Français'], timezone: 'Europe/Paris', status: 'Aktif' },
-    { id: 5, code: 'US', name: 'Amerika Birleşik Devletleri', region: 'Amerika', state: 'California', defaultLang: 'English (EN)', usedLanguages: ['English', 'Español'], timezone: 'America/New_York', status: 'Aktif' },
+    { id: 5, code: 'US', name: 'Amerika Birleşik Devletleri', region: 'Kuzey Amerika', state: 'California', defaultLang: 'English (EN)', usedLanguages: ['English', 'Español'], timezone: 'America/New_York', status: 'Aktif' },
     { id: 6, code: 'JP', name: 'Japonya', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Tokyo', status: 'Aktif' },
     { id: 7, code: 'IT', name: 'İtalya', region: 'Avrupa', defaultLang: 'IT', usedLanguages: ['IT'], timezone: 'Europe/Rome', status: 'Aktif' },
     { id: 8, code: 'ES', name: 'İspanya', region: 'Avrupa', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'Europe/Madrid', status: 'Aktif' },
     { id: 9, code: 'NL', name: 'Hollanda', region: 'Avrupa', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Europe/Amsterdam', status: 'Aktif' },
+    // Kuzey Amerika (NA)
+    { id: 22, code: 'CA', name: 'Kanada', region: 'Kuzey Amerika', state: 'Ontario', defaultLang: 'English (EN)', usedLanguages: ['English', 'Français'], timezone: 'America/Toronto', status: 'Aktif' },
+    // Latin Amerika (LATAM)
+    { id: 23, code: 'MX', name: 'Meksika', region: 'Latin Amerika', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'America/Mexico_City', status: 'Aktif' },
+    { id: 24, code: 'BR', name: 'Brezilya', region: 'Latin Amerika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'America/Sao_Paulo', status: 'Aktif' },
+    { id: 25, code: 'AR', name: 'Arjantin', region: 'Latin Amerika', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'America/Argentina/Buenos_Aires', status: 'Aktif' },
+    { id: 26, code: 'CL', name: 'Şili', region: 'Latin Amerika', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'America/Santiago', status: 'Aktif' },
+    { id: 27, code: 'CO', name: 'Kolombiya', region: 'Latin Amerika', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'America/Bogota', status: 'Aktif' },
     // Asya Pasifik (APAC)
     { id: 16, code: 'CN', name: 'Çin', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Shanghai', status: 'Aktif' },
     { id: 17, code: 'KR', name: 'Güney Kore', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Seoul', status: 'Aktif' },
