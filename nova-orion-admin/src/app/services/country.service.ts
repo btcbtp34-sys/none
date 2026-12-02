@@ -26,6 +26,13 @@ export class CountryService {
     { id: 7, code: 'IT', name: 'İtalya', region: 'Avrupa', defaultLang: 'IT', usedLanguages: ['IT'], timezone: 'Europe/Rome', status: 'Aktif' },
     { id: 8, code: 'ES', name: 'İspanya', region: 'Avrupa', defaultLang: 'Español (ES)', usedLanguages: ['Español'], timezone: 'Europe/Madrid', status: 'Aktif' },
     { id: 9, code: 'NL', name: 'Hollanda', region: 'Avrupa', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Europe/Amsterdam', status: 'Aktif' },
+    // Asya Pasifik (APAC)
+    { id: 16, code: 'CN', name: 'Çin', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Shanghai', status: 'Aktif' },
+    { id: 17, code: 'KR', name: 'Güney Kore', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Seoul', status: 'Aktif' },
+    { id: 18, code: 'AU', name: 'Avustralya', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Australia/Sydney', status: 'Aktif' },
+    { id: 19, code: 'SG', name: 'Singapur', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Singapore', status: 'Aktif' },
+    { id: 20, code: 'IN', name: 'Hindistan', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Kolkata', status: 'Aktif' },
+    { id: 21, code: 'TH', name: 'Tayland', region: 'Asya Pasifik', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Bangkok', status: 'Aktif' },
     // Orta Doğu ve Afrika (MEA)
     { id: 10, code: 'AE', name: 'Birleşik Arap Emirlikleri', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Dubai', status: 'Aktif' },
     { id: 11, code: 'SA', name: 'Suudi Arabistan', region: 'Orta Doğu ve Afrika', defaultLang: 'English (EN)', usedLanguages: ['English'], timezone: 'Asia/Riyadh', status: 'Aktif' },

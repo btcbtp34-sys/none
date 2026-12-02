@@ -6,11 +6,12 @@ import { CountryService } from '../../services/country.service';
 import { AuthService } from '../../services/auth.service';
 import { PageTitleService } from '../../services/page-title.service';
 import { TranslationService } from '../../services/translation.service';
+import { ExcelImportComponent } from '../shared/excel-import/excel-import.component';
 
 @Component({
   selector: 'app-hava-kosullari',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ExcelImportComponent],
   templateUrl: './hava-kosullari.component.html',
   styleUrl: './hava-kosullari.component.css'
 })

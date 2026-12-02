@@ -5,10 +5,13 @@
         <h2 class="card-title">{{ tsService.translate('Hava Koşulları') }}</h2>
         <p class="card-subtitle">{{ tsService.translate('Şehir ve bölge bazlı hava durumu yapılandırması (Yaz & Kış)') }}</p>
       </div>
-      <button class="primary-btn" (click)="openModal()">
-        <svg class="btn-icon" viewBox="0 0 192 192" fill="currentColor"><use href="icons/bosch-icons.svg#add"></use></svg>
-        <span>{{ tsService.translate('Add City') }}</span>
-      </button>
+      <div class="header-actions">
+        <app-excel-import></app-excel-import>
+        <button class="primary-btn" (click)="openModal()">
+          <svg class="btn-icon" viewBox="0 0 192 192" fill="currentColor"><use href="icons/bosch-icons.svg#add"></use></svg>
+          <span>{{ tsService.translate('Add City') }}</span>
+        </button>
+      </div>
     </div>
 
     <!-- Country Admin Banner -->

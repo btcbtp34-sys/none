@@ -453,3 +453,11 @@
 .btn-cancel { background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .btn-save { background: #004976; border: none; color: #ffffff; padding: 8px 22px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .btn-save:hover { background: #003657; }
+
+/* Başlık butonları: Excel ile Yükle + Add City */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
